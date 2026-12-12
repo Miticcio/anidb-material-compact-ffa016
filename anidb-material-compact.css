@@ -2036,6 +2036,500 @@ textarea:focus-visible,
 }
 
 /* ==========================================================================
+   17. MODERN MATERIAL EXPRESSION
+   Final visual layer: pill navigation, elevated surfaces, softer tables and
+   a stronger accent hierarchy. Kept last so it wins over AniDB defaults.
+   ========================================================================== */
+:root {
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 18px;
+  --surface-grad: linear-gradient(180deg, var(--surface-2) 0%, var(--surface) 100%);
+  --surface-grad-2: linear-gradient(180deg, var(--surface-3) 0%, var(--surface-2) 100%);
+}
+
+body {
+  background:
+    radial-gradient(900px 520px at 8% -8%, rgba(130, 177, 255, 0.13), transparent 65%),
+    radial-gradient(760px 460px at 102% 2%, rgba(129, 199, 132, 0.07), transparent 60%),
+    var(--bg) !important;
+  background-attachment: fixed !important;
+}
+
+/* App bar: keep the original logo, give the strip a modern depth. */
+#layout-nav {
+  background: transparent;
+  border-bottom: 0;
+  box-shadow: none;
+}
+
+#layout-search {
+  background-color: var(--surface) !important;
+  border-bottom: 1px solid rgba(130, 177, 255, 0.16);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+}
+
+#layout-search > a,
+#layout-search > a > img,
+#layout-search > img {
+  border-radius: 10px;
+}
+
+/* Search becomes a single pill with a filled action. */
+#layout-search .search form > div {
+  background: var(--surface-2) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 999px !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+  box-sizing: border-box;
+  padding: 3px 4px 3px 12px !important;
+}
+
+#layout-search .search input.text,
+#layout-search .search input[type="text"],
+#layout-search .search select {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  min-height: 24px;
+}
+
+#layout-search .search input[type="submit"],
+#layout-search .search input.submit,
+#layout-search .search button {
+  border-radius: 999px !important;
+  min-height: 26px;
+  padding: 2px 14px !important;
+}
+
+/* Top tabs as a floating segmented control, not a toolbar. */
+#layout-tabs {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0;
+  box-shadow: none;
+  margin-bottom: 10px !important;
+  padding: 0;
+}
+
+#layout-tabs ul.main-tabs {
+  gap: 6px;
+}
+
+#layout-tabs ul.main-tabs > li {
+  background: rgba(30, 30, 30, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+#layout-tabs ul.main-tabs > li > a {
+  border-radius: 999px;
+  font-size: 0.95em;
+  padding: 5px 12px;
+}
+
+#layout-tabs ul.main-tabs > li:hover {
+  background: var(--primary-soft) !important;
+  border-color: rgba(130, 177, 255, 0.28);
+}
+
+#layout-tabs ul.main-tabs > li.selected {
+  background: var(--primary) !important;
+  border-color: var(--primary) !important;
+  box-shadow: 0 6px 18px rgba(130, 177, 255, 0.24);
+}
+
+/* Card surfaces and section headings. */
+#layout-main .g_section {
+  background: var(--surface-grad);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 14px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 10px 28px rgba(0, 0, 0, 0.24);
+}
+
+#layout-main .g_section > h2,
+#layout-main .g_section > form > h2 {
+  background: linear-gradient(90deg, rgba(130, 177, 255, 0.13), rgba(130, 177, 255, 0.03) 62%, transparent);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+  border-radius: 13px 13px 0 0;
+  font-size: 1.02em;
+  letter-spacing: 0.015em;
+  padding: 8px 12px 8px 16px;
+  position: relative;
+}
+
+#layout-main .g_section > h2::before,
+#layout-main .g_section > form > h2::before {
+  background: var(--primary);
+  border-radius: 999px;
+  bottom: 9px;
+  content: "";
+  left: 7px;
+  position: absolute;
+  top: 9px;
+  width: 3px;
+}
+
+#layout-main .g_section.info {
+  background:
+    linear-gradient(150deg, rgba(130, 177, 255, 0.10), transparent 44%),
+    var(--surface-grad);
+}
+
+#layout-main .g_bubble,
+#layout-main .g_timedentry {
+  border-radius: 12px;
+}
+
+#layout-main > h1 {
+  border-bottom: 0;
+  font-size: 1.55em;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  padding: 2px 0 8px 14px;
+  position: relative;
+}
+
+#layout-main > h1::before {
+  background: linear-gradient(180deg, var(--primary), var(--success));
+  border-radius: 999px;
+  bottom: 10px;
+  content: "";
+  left: 0;
+  position: absolute;
+  top: 4px;
+  width: 4px;
+}
+
+#layout-main ul.links_top li a {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 999px;
+  display: inline-block;
+  padding: 2px 9px;
+}
+
+#layout-main ul.links_top li a:hover {
+  background: var(--primary-soft);
+  border-color: rgba(130, 177, 255, 0.28);
+}
+
+/* Desktop navigation: floating drawer with icon tiles. */
+@media (min-width: 951px) {
+  #layout-menu {
+    background: var(--surface-grad);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+    box-shadow: 0 16px 44px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    padding: 8px;
+  }
+
+  #layout-menu li.sub-menu + li.sub-menu {
+    border-top-color: rgba(255, 255, 255, 0.05);
+    margin-top: 4px;
+    padding-top: 4px;
+  }
+
+  #layout-menu li.sub-menu > span.tab {
+    color: var(--text-dim) !important;
+    font-size: 0.68em;
+    letter-spacing: 0.14em;
+    padding: 10px 10px 4px 12px;
+  }
+
+  #layout-menu li.sub-menu > span.tab::before {
+    color: var(--primary);
+  }
+
+  #layout-menu li.sub-menu ul li a {
+    border-radius: 10px;
+    gap: 8px;
+    min-height: 28px;
+    padding: 3px 8px;
+  }
+
+  #layout-menu li.sub-menu ul li a::before {
+    align-items: center;
+    background: rgba(130, 177, 255, 0.08);
+    border-radius: 8px;
+    display: inline-flex;
+    flex: 0 0 24px;
+    font-size: 0.9em;
+    height: 24px;
+    justify-content: center;
+    width: 24px;
+  }
+
+  #layout-menu li.sub-menu ul li a:hover,
+  #layout-menu li.sub-menu ul li a:focus,
+  #layout-menu li.sub-menu ul li.selected > a {
+    background: linear-gradient(90deg, rgba(130, 177, 255, 0.18), rgba(130, 177, 255, 0.04)) !important;
+    box-shadow: inset 3px 0 0 var(--primary);
+  }
+
+  #layout-menu li.sub-menu ul li a:hover::before,
+  #layout-menu li.sub-menu ul li a:focus::before,
+  #layout-menu li.sub-menu ul li.selected > a::before {
+    background: rgba(130, 177, 255, 0.20);
+  }
+
+  #layout-menu li.sub-menu ul li.user-xauth input,
+  #layout-menu li.sub-menu ul li.user-xauth button {
+    border-radius: 999px;
+  }
+}
+
+@media (max-width: 950px) {
+  #anidb #layout-menu {
+    background: rgba(30, 30, 30, 0.92) !important;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 0 0 14px 14px;
+  }
+}
+
+/* Tables: horizontal rhythm only, no stock cell grid. */
+#layout-main table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 12px;
+}
+
+#layout-main th,
+#layout-main td {
+  border-width: 0 0 1px 0 !important;
+  border-style: solid !important;
+  border-color: rgba(255, 255, 255, 0.06) !important;
+  padding: 5px 8px;
+  vertical-align: middle;
+}
+
+#layout-main td + td,
+#layout-main th + th {
+  border-left: 0 !important;
+}
+
+#layout-main tr.header th,
+#layout-main thead th {
+  background: var(--surface-2);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  color: var(--text-dim);
+  font-size: 0.76em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 6px 8px;
+  text-transform: uppercase;
+}
+
+#layout-main tr.header th a,
+#layout-main th.sortable a {
+  color: var(--text-dim);
+}
+
+#layout-main tbody tr.g_odd > td {
+  background: #1A1A1A;
+}
+
+#layout-main tbody tr:hover > td {
+  background: rgba(130, 177, 255, 0.07) !important;
+}
+
+#layout-main .g_definitionlist tr th {
+  border-right: 0;
+}
+
+/* Forms and buttons: rounded, tactile, consistent. */
+input.text,
+input[type="text"],
+input[type="search"],
+input[type="password"],
+input[type="email"],
+input[type="url"],
+input[type="number"],
+input[type="date"],
+select,
+textarea {
+  border-color: rgba(255, 255, 255, 0.09);
+  border-radius: 10px;
+  padding: 4px 10px;
+}
+
+input[type="submit"],
+input[type="button"],
+input.button,
+button,
+.g_button a,
+a.button {
+  border-radius: 999px;
+  min-height: 28px;
+  padding: 4px 13px;
+}
+
+input[type="button"]:hover,
+input.button:hover,
+button:hover,
+a.button:hover,
+.g_button a:hover {
+  border-color: rgba(130, 177, 255, 0.30);
+}
+
+#layout-main .edit_actions,
+#layout-main .topic_actions {
+  background: rgba(0, 0, 0, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  margin: 0 8px 8px !important;
+  padding: 4px 6px;
+  width: calc(100% - 16px);
+}
+
+#layout-main .edit_actions > span > *,
+#layout-main .topic_actions > span > * {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border-radius: 999px !important;
+  min-height: 28px;
+  padding: 3px 10px !important;
+}
+
+#layout-main .g_actionlist {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  gap: 6px;
+  padding: 4px 6px;
+}
+
+#layout-main .g_actionlist > a,
+#layout-main .g_actionlist li > a,
+#layout-main .postbody .actions a {
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+#layout-main .g_jumplist li a,
+#layout-main .pagination a,
+#layout-main .pagination span {
+  border-radius: 999px;
+}
+
+/* MyList filters as chips, keeping the dense table intact. */
+#layout-main .g_filter,
+#layout-main .g_menu.mylist_menu {
+  background: var(--surface-grad);
+  border-radius: 14px;
+}
+
+#layout-main .g_filter li a,
+#layout-main .g_menu.mylist_menu li a {
+  border-radius: 999px;
+  display: inline-block;
+  padding: 1px 7px;
+}
+
+#layout-main .g_filter li.selected,
+#layout-main .g_filter li.selected a,
+#layout-main .g_menu.mylist_menu .selected,
+#layout-main .g_menu.mylist_menu .selected a {
+  background: var(--primary);
+  color: var(--on-primary) !important;
+}
+
+#layout-main .g_filter .flap {
+  border-radius: 999px;
+  bottom: 12px;
+  font-size: 0.85em;
+  left: 152px;
+  letter-spacing: 0;
+  opacity: 1;
+  padding: 4px 10px;
+  position: fixed;
+  right: auto;
+  top: auto;
+  transform: none;
+  width: auto;
+  z-index: 40;
+}
+
+@media (max-width: 950px) {
+  #layout-main .g_filter .flap {
+    bottom: 10px;
+    left: 10px;
+  }
+}
+
+#layout-main table.animelist {
+  border-radius: 12px;
+}
+
+#layout-main table.animelist td {
+  padding: 4px 7px;
+}
+
+#layout-main table.animelist td.title a {
+  font-weight: 600;
+}
+
+/* Anime info and media. */
+#layout-main .info .g_bubble {
+  border-radius: 14px;
+}
+
+#layout-main .info div.block > div.image img {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
+}
+
+#layout-main .tagcloud a,
+#layout-main #tagtree .tag a,
+#layout-main .chartag-list a,
+#layout-main .categories a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Forum cards and code/quote blocks. */
+#layout-main div.postbody,
+#layout-main div.forum div.posting-box,
+#layout-main div.forum div.g_bubble.posting-box,
+#layout-main div.forum div.options-box,
+#layout-main div.forum div.g_bubble.options-box,
+#layout-main div.forum div.preview-box,
+#layout-main div.forum div.g_bubble.preview-box,
+#layout-main div.forum div.submit-box,
+#layout-main div.forum div.g_bubble.submit-box,
+#layout-main div.quickreply {
+  background: var(--surface-grad);
+  border-radius: 14px;
+}
+
+#layout-main div.profile,
+#layout-main div.forum div.profile {
+  background: var(--surface-grad-2);
+  border-radius: 12px;
+}
+
+#layout-main div.g_bubble.quotebody {
+  background: linear-gradient(180deg, #1E2937, #18212C) !important;
+  border-radius: 12px !important;
+}
+
+#layout-main div.g_bubble.code {
+  border-radius: 10px;
+}
+
+/* Slightly softer motion everywhere, without changing layout. */
+a,
+button,
+input,
+select,
+textarea,
+#layout-main ul.g_list li,
+#layout-main .g_filter li,
+#layout-main .g_actionlist > a {
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+/* ==========================================================================
    OPTIONAL BLOCKS
    Decomment only the blocks you want. They are intentionally kept outside
    the main theme so the default installation stays predictable.
