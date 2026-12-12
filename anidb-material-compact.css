@@ -2530,6 +2530,241 @@ textarea,
 }
 
 /* ==========================================================================
+   18. FINAL FIXES: TIMELINE, HEADER, POSTERS, FORUM POSTS
+   ========================================================================== */
+
+/* Timeline: keep the horizontal month grid, replace the stock gray bands. */
+#layout-main div.timeline_all div.timeline div.g_timeline {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 12px;
+  box-shadow: var(--shadow-1);
+  height: auto;
+  max-height: 750px;
+  min-height: 0;
+  overflow: auto;
+}
+
+#layout-main div.timeline_all div.timeline div.g_timeline ul {
+  background: transparent !important;
+}
+
+#layout-main div.timeline_all div.timeline div.g_timeline ul.legend {
+  background-color: var(--surface-2) !important;
+  border-bottom: 1px solid var(--border) !important;
+  position: sticky;
+  top: 0;
+  z-index: 3;
+}
+
+#layout-main div.timeline_all div.timeline ul.legend li span {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 2px solid var(--primary) !important;
+  border-right: 1px solid var(--border) !important;
+  color: var(--text-dim) !important;
+  font-size: 0.78em;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+#layout-main div.timeline_all div.timeline div.g_timeline ul.row {
+  background: var(--surface) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  margin: 0 !important;
+}
+
+#layout-main div.timeline_all div.timeline div.g_timeline ul.row.g_odd {
+  background: #1B1B1B !important;
+}
+
+#layout-main div.timeline_all div.timeline div.g_timeline ul.row:hover {
+  background: #202A36 !important;
+}
+
+#layout-main div.timeline_all div.timeline div.g_timeline ul.row > li {
+  border-right: 1px solid rgba(255, 255, 255, 0.035);
+  box-sizing: border-box;
+}
+
+#layout-main div.timeline_all .timeline_entry {
+  background: rgba(130, 177, 255, 0.18) !important;
+  border-left: 3px solid var(--primary);
+  border-radius: 4px;
+  color: var(--text) !important;
+  font-size: 0.82em;
+  line-height: 20px;
+  text-overflow: ellipsis;
+}
+
+#layout-main div.timeline_all .timeline_entry:hover {
+  background: rgba(130, 177, 255, 0.30) !important;
+  color: #FFFFFF !important;
+  text-decoration: none;
+}
+
+#layout-main div.timeline_all .liststate_completed {
+  background: rgba(129, 199, 132, 0.16) !important;
+  border-left-color: var(--success);
+}
+
+#layout-main div.timeline_all .liststate_watching,
+#layout-main div.timeline_all .liststate_collecting {
+  background: rgba(130, 177, 255, 0.16) !important;
+  border-left-color: var(--primary);
+}
+
+#layout-main div.timeline_all .liststate_stalled {
+  background: rgba(255, 183, 77, 0.16) !important;
+  border-left-color: var(--warning);
+}
+
+#layout-main div.timeline_all .liststate_dropped {
+  background: rgba(229, 115, 115, 0.16) !important;
+  border-left-color: var(--error);
+}
+
+#layout-main div.timeline_all .liststate_unknown {
+  background: rgba(168, 168, 168, 0.10) !important;
+  border-left-color: var(--text-dim);
+}
+
+/* Header: keep the logo/banner area clickable and make focus subtle. */
+#layout-search > a:first-child,
+#layout-search > a[href="/"],
+#layout-search a.logo {
+  position: relative;
+  z-index: 130;
+}
+
+#layout-search > a[href="/"],
+#layout-search a.logo {
+  display: inline-block;
+  min-height: 54px;
+  min-width: 156px;
+}
+
+/* The search wrapper is full-width but visually empty on the left: do not
+   let it swallow clicks intended for the home logo. */
+#layout-search div.search {
+  pointer-events: none;
+}
+
+#layout-search div.search form,
+#layout-search div.search form *,
+#layout-search div.search a,
+#layout-search div.search button,
+#layout-search div.search ul,
+#layout-search div.search ul *,
+#layout-search div.search .suggestions,
+#layout-search div.search .suggestions * {
+  pointer-events: auto;
+}
+
+#layout-search:focus-within {
+  background-color: #1F252E !important;
+  border-bottom-color: rgba(130, 177, 255, 0.45) !important;
+  box-shadow: inset 0 0 90px rgba(130, 177, 255, 0.10),
+              inset 0 -1px 0 rgba(130, 177, 255, 0.22),
+              0 6px 20px rgba(0, 0, 0, 0.35) !important;
+}
+
+/* No hard ring on the field: the whole search strip is the focus state. */
+#layout-search input:focus,
+#layout-search input:focus-visible,
+#layout-search select:focus,
+#layout-search select:focus-visible,
+#layout-search button:focus-visible {
+  border-color: transparent !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+}
+
+#layout-search .search form > div:focus-within {
+  border-color: rgba(130, 177, 255, 0.22) !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35),
+              0 0 0 1px rgba(130, 177, 255, 0.06) !important;
+}
+
+/* Poster cards: lift every card with artwork, not only green MyList cards. */
+#layout-main .g_bubble.box:has(div.image),
+#layout-main .g_bubble.box:has(img),
+#layout-main .g_bubble.stripe:has(div.image),
+#layout-main .g_bubble.stripe:has(img) {
+  position: relative;
+  transition: transform 0.18s ease, box-shadow 0.18s ease,
+              border-color 0.18s ease, background-color 0.18s ease;
+}
+
+#layout-main .g_bubble.box:has(div.image):hover,
+#layout-main .g_bubble.box:has(img):hover,
+#layout-main .g_bubble.stripe:has(div.image):hover,
+#layout-main .g_bubble.stripe:has(img):hover {
+  border-color: rgba(130, 177, 255, 0.35) !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45),
+              0 0 0 1px rgba(130, 177, 255, 0.10);
+  transform: translateY(-3px);
+  z-index: 2;
+}
+
+/* Forum posts: readable measure, paragraph rhythm and safe media/links. */
+#layout-main div.postbody {
+  border-color: rgba(255, 255, 255, 0.07) !important;
+  box-shadow: var(--shadow-1);
+  padding: 12px 16px !important;
+}
+
+#layout-main div.postbody div.content {
+  font-size: 1rem;
+  line-height: 1.68;
+  max-width: 88ch;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+#layout-main div.postbody div.content p {
+  margin: 0 0 0.8em;
+}
+
+#layout-main div.postbody div.content p:last-child {
+  margin-bottom: 0;
+}
+
+#layout-main div.postbody div.content ul,
+#layout-main div.postbody div.content ol {
+  margin: 0.4em 0 0.8em 1.4em;
+  padding: 0;
+}
+
+#layout-main div.postbody div.content li {
+  margin: 0.2em 0;
+}
+
+#layout-main div.postbody div.content img {
+  border-radius: 8px;
+  height: auto;
+  max-width: 100%;
+}
+
+#layout-main div.postbody div.content a {
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-color: rgba(130, 177, 255, 0.45);
+  text-underline-offset: 2px;
+}
+
+#layout-main div.postbody hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 10px 0;
+}
+
+#layout-main div.postbody p.author {
+  margin: 0 0 6px;
+}
+
+/* ==========================================================================
    OPTIONAL BLOCKS
    Decomment only the blocks you want. They are intentionally kept outside
    the main theme so the default installation stays predictable.
