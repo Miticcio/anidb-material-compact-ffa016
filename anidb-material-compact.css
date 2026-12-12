@@ -3241,6 +3241,102 @@ textarea,
 }
 
 /* ==========================================================================
+   22. ANIME STATISTICS MINI-CARDS
+   Scoped to the anime page's Statistics block only.
+   ========================================================================== */
+#layout-main div.anime_all .stats.user .g_bubblewrap {
+  align-items: stretch;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+}
+
+#layout-main div.anime_all .stats.user .g_bubblewrap > div {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent 70%),
+              var(--surface-2);
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35),
+              inset 0 1px 0 rgba(255, 255, 255, 0.035);
+  box-sizing: border-box;
+  color: var(--text);
+  flex: 1 1 150px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.45;
+  margin: 0;
+  min-height: 64px;
+  min-width: 150px;
+  overflow: hidden;
+  padding: 9px 11px 9px 14px;
+  position: relative;
+  text-align: left;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+#layout-main div.anime_all .stats.user .g_bubblewrap > div::before {
+  background: var(--primary);
+  border-radius: 0 3px 3px 0;
+  bottom: 10px;
+  content: "";
+  left: 0;
+  opacity: 0.75;
+  position: absolute;
+  top: 10px;
+  width: 3px;
+}
+
+#layout-main div.anime_all .stats.user .g_bubblewrap > div:nth-child(2)::before { background: var(--success); }
+#layout-main div.anime_all .stats.user .g_bubblewrap > div:nth-child(3)::before { background: var(--warning); }
+#layout-main div.anime_all .stats.user .g_bubblewrap > div:nth-child(4)::before { background: var(--success); }
+#layout-main div.anime_all .stats.user .g_bubblewrap > div:nth-child(5)::before { background: var(--primary); }
+#layout-main div.anime_all .stats.user .g_bubblewrap > div:nth-child(6)::before { background: var(--text-dim); }
+#layout-main div.anime_all .stats.user .g_bubblewrap > div:nth-child(7)::before { background: var(--error); }
+
+#layout-main div.anime_all .stats.user .g_bubblewrap > div:hover {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent 70%),
+              var(--surface-3);
+  border-color: rgba(130, 177, 255, 0.24);
+}
+
+#layout-main div.anime_all .stats.user .g_bubblewrap > div > label,
+#layout-main div.anime_all .stats.user .g_bubblewrap > div > .label {
+  color: var(--text-dim);
+  display: block;
+  font-size: 0.76em;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  margin-bottom: 3px;
+  text-transform: uppercase;
+}
+
+#layout-main div.anime_all .stats.user .g_bubblewrap > div strong,
+#layout-main div.anime_all .stats.user .g_bubblewrap > div b {
+  color: #F2F2F2;
+  font-size: 1.16em;
+  font-weight: 600;
+}
+
+#layout-main div.anime_all .stats.user .g_bubblewrap > div.rank label {
+  display: inline-block;
+  margin-bottom: 0;
+  margin-right: 3px;
+  width: auto;
+}
+
+#layout-main div.anime_all .stats.user .g_bubblewrap > div.rank .links {
+  text-align: left;
+  width: auto;
+}
+
+@media (max-width: 950px) {
+  #layout-main div.anime_all .stats.user .g_bubblewrap > div {
+    flex-basis: 130px;
+    min-width: 130px;
+  }
+}
+
+/* ==========================================================================
    OPTIONAL BLOCKS
    Decomment only the blocks you want. They are intentionally kept outside
    the main theme so the default installation stays predictable.
