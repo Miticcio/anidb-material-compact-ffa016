@@ -2970,59 +2970,6 @@ textarea,
   color: var(--primary) !important;
 }
 
-/* "show more" links/buttons in home section headers: explicit text action. */
-#layout-main .main_all .g_section > h2 {
-  padding-right: 104px;
-  position: relative;
-}
-
-#layout-main .main_all .g_section > h2 > a:last-child,
-#layout-main .main_all .g_section > h2 > button:last-child {
-  background: transparent !important;
-  border: 0 !important;
-  box-shadow: none !important;
-  color: var(--primary) !important;
-  font-size: 0 !important;
-  line-height: 1;
-  padding: 3px 5px !important;
-  position: absolute;
-  right: 8px;
-  text-decoration: none !important;
-  top: 50%;
-  transform: translateY(-50%);
-}
-
-#layout-main .main_all .g_section > h2 > a:last-child > *,
-#layout-main .main_all .g_section > h2 > button:last-child > * {
-  font-size: 0 !important;
-}
-
-#layout-main .main_all .g_section > h2 > a:last-child > *::before,
-#layout-main .main_all .g_section > h2 > button:last-child > *::before {
-  content: none !important;
-}
-
-#layout-main .main_all .g_section > h2 > a:last-child::before,
-#layout-main .main_all .g_section > h2 > button:last-child::before {
-  content: none !important;
-}
-
-#layout-main .main_all .g_section > h2 > a:last-child::after,
-#layout-main .main_all .g_section > h2 > button:last-child::after {
-  content: "View all  →";
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-#layout-main .main_all .g_section > h2 > a:last-child:hover,
-#layout-main .main_all .g_section > h2 > button:last-child:hover {
-  background: var(--primary-soft) !important;
-  border-radius: 4px;
-  color: var(--primary-hover) !important;
-}
-
 @media (max-width: 950px) {
   #layout-nav > a[href="https://anidb.net/"],
   #layout-nav > a[href="https://anidb.net"],
@@ -3050,19 +2997,6 @@ textarea,
     flex-basis: 15px;
     height: 15px;
     width: 15px;
-  }
-
-  #layout-main .main_all .g_section > h2 {
-    padding-right: 8px;
-  }
-
-  #layout-main .main_all .g_section > h2 > a:last-child,
-  #layout-main .main_all .g_section > h2 > button:last-child {
-    display: inline-block;
-    margin-left: 6px;
-    position: static;
-    transform: none;
-    vertical-align: middle;
   }
 }
 
@@ -3135,33 +3069,40 @@ textarea,
   color: var(--primary) !important;
 }
 
-/* Home "show more" actions. They are often outside the h2 in a separate
-   action row; pull them onto the card header and clear that empty row. */
+/* Home "show more" actions. Keep this deliberately narrow: only the last
+   link/button inside an h2, or a text-only action strip that is a direct
+   child of the section. Cards, artwork and content wrappers are untouched. */
 #layout-main .main_all .g_section {
   position: relative;
 }
 
-:is(
-  #layout-main .main_all .g_section > a,
-  #layout-main .main_all .g_section > button,
-  #layout-main .main_all .g_section h2 > a,
-  #layout-main .main_all .g_section h2 > button,
-  #layout-main .main_all .g_section div:has(> a:only-child) > a,
-  #layout-main .main_all .g_section div:has(> button:only-child) > button,
-  #layout-main .main_all .g_section ul:has(> li:only-child > a) > li > a
-) {
+#layout-main .main_all .g_section > h2 {
+  padding-right: 104px;
+}
+
+/* A direct section child whose only element child is a text link/button.
+   The :not(:has(...media...)) guard prevents poster/image wrappers from
+   ever matching this rule. */
+#layout-main .main_all .g_section > :is(div, p):not(:has(img, svg, picture, video)):has(> a:only-child) {
+  background: transparent !important;
+  border: 0 !important;
+  height: 0 !important;
+  margin: 0 !important;
+  overflow: visible !important;
+  padding: 0 !important;
+  position: static !important;
+}
+
+#layout-main .main_all .g_section > h2 > a:last-child,
+#layout-main .main_all .g_section > h2 > button:last-child,
+#layout-main .main_all .g_section > :is(div, p):not(:has(img, svg, picture, video)):has(> a:only-child) > a {
   background: transparent !important;
   border: 0 !important;
   border-radius: 4px;
   box-shadow: none !important;
   color: var(--primary) !important;
-  cursor: pointer;
-  display: inline-block !important;
   font-size: 0 !important;
-  height: auto !important;
-  line-height: 1.4 !important;
-  margin: 0 !important;
-  min-height: 0 !important;
+  line-height: 1;
   padding: 3px 6px !important;
   position: absolute !important;
   right: 8px !important;
@@ -3169,55 +3110,30 @@ textarea,
   top: 6px !important;
   transform: none !important;
   white-space: nowrap;
-  width: auto !important;
   z-index: 5;
 }
 
-:is(
-  #layout-main .main_all .g_section > a,
-  #layout-main .main_all .g_section > button,
-  #layout-main .main_all .g_section h2 > a,
-  #layout-main .main_all .g_section h2 > button,
-  #layout-main .main_all .g_section div:has(> a:only-child) > a,
-  #layout-main .main_all .g_section div:has(> button:only-child) > button,
-  #layout-main .main_all .g_section ul:has(> li:only-child > a) > li > a
-)::before {
-  content: none !important;
-}
-
-:is(
-  #layout-main .main_all .g_section > a,
-  #layout-main .main_all .g_section > button,
-  #layout-main .main_all .g_section h2 > a,
-  #layout-main .main_all .g_section h2 > button,
-  #layout-main .main_all .g_section div:has(> a:only-child) > a,
-  #layout-main .main_all .g_section div:has(> button:only-child) > button,
-  #layout-main .main_all .g_section ul:has(> li:only-child > a) > li > a
-) > * {
+#layout-main .main_all .g_section > h2 > a:last-child > *,
+#layout-main .main_all .g_section > h2 > button:last-child > *,
+#layout-main .main_all .g_section > :is(div, p):not(:has(img, svg, picture, video)):has(> a:only-child) > a > * {
   font-size: 0 !important;
 }
 
-:is(
-  #layout-main .main_all .g_section > a,
-  #layout-main .main_all .g_section > button,
-  #layout-main .main_all .g_section h2 > a,
-  #layout-main .main_all .g_section h2 > button,
-  #layout-main .main_all .g_section div:has(> a:only-child) > a,
-  #layout-main .main_all .g_section div:has(> button:only-child) > button,
-  #layout-main .main_all .g_section ul:has(> li:only-child > a) > li > a
-) > :is(i, svg, img, .i_icon) {
+#layout-main .main_all .g_section > h2 > a:last-child::before,
+#layout-main .main_all .g_section > h2 > button:last-child::before,
+#layout-main .main_all .g_section > :is(div, p):not(:has(img, svg, picture, video)):has(> a:only-child) > a::before {
+  content: none !important;
+}
+
+#layout-main .main_all .g_section > h2 > a:last-child > :is(i, svg, img, .i_icon),
+#layout-main .main_all .g_section > h2 > button:last-child > :is(i, svg, img, .i_icon),
+#layout-main .main_all .g_section > :is(div, p):not(:has(img, svg, picture, video)):has(> a:only-child) > a > :is(i, svg, img, .i_icon) {
   display: none !important;
 }
 
-:is(
-  #layout-main .main_all .g_section > a,
-  #layout-main .main_all .g_section > button,
-  #layout-main .main_all .g_section h2 > a,
-  #layout-main .main_all .g_section h2 > button,
-  #layout-main .main_all .g_section div:has(> a:only-child) > a,
-  #layout-main .main_all .g_section div:has(> button:only-child) > button,
-  #layout-main .main_all .g_section ul:has(> li:only-child > a) > li > a
-)::after {
+#layout-main .main_all .g_section > h2 > a:last-child::after,
+#layout-main .main_all .g_section > h2 > button:last-child::after,
+#layout-main .main_all .g_section > :is(div, p):not(:has(img, svg, picture, video)):has(> a:only-child) > a::after {
   content: "View all  →";
   font-size: 11px;
   font-weight: 600;
@@ -3225,36 +3141,11 @@ textarea,
   text-transform: uppercase;
 }
 
-:is(
-  #layout-main .main_all .g_section > a,
-  #layout-main .main_all .g_section > button,
-  #layout-main .main_all .g_section h2 > a,
-  #layout-main .main_all .g_section h2 > button,
-  #layout-main .main_all .g_section div:has(> a:only-child) > a,
-  #layout-main .main_all .g_section div:has(> button:only-child) > button,
-  #layout-main .main_all .g_section ul:has(> li:only-child > a) > li > a
-):hover {
+#layout-main .main_all .g_section > h2 > a:last-child:hover,
+#layout-main .main_all .g_section > h2 > button:last-child:hover,
+#layout-main .main_all .g_section > :is(div, p):not(:has(img, svg, picture, video)):has(> a:only-child) > a:hover {
   background: var(--primary-soft) !important;
   color: var(--primary-hover) !important;
-}
-
-/* Collapse the now-empty action strip that used to sit under the header. */
-:is(
-  #layout-main .main_all .g_section > div:has(> a:only-child),
-  #layout-main .main_all .g_section > div:has(> button:only-child),
-  #layout-main .main_all .g_section div:has(> a:only-child),
-  #layout-main .main_all .g_section div:has(> button:only-child),
-  #layout-main .main_all .g_section > ul:has(> li:only-child > a)
-) {
-  background: transparent !important;
-  border: 0 !important;
-  box-shadow: none !important;
-  height: 0 !important;
-  margin: 0 !important;
-  min-height: 0 !important;
-  overflow: visible !important;
-  padding: 0 !important;
-  position: static !important;
 }
 
 @media (max-width: 950px) {
@@ -3263,7 +3154,7 @@ textarea,
     padding: 4px 9px;
   }
 
-  #layout-main .main_all .g_section h2 {
+  #layout-main .main_all .g_section > h2 {
     padding-right: 100px !important;
   }
 }
