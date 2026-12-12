@@ -37,6 +37,7 @@
   --link-visited: #93A9C9;
   --primary-soft: rgba(130, 177, 255, 0.10);
   --primary-softer: rgba(130, 177, 255, 0.06);
+  --primary-active: rgba(130, 177, 255, 0.18);
   --success-soft: rgba(129, 199, 132, 0.12);
   --warning-soft: rgba(255, 183, 77, 0.12);
   --error-soft: rgba(229, 115, 115, 0.12);
@@ -285,7 +286,7 @@ div.g_content {
    5. HEADER / NAVIGATION / MENUS
    ========================================================================== */
 #layout-nav {
-  background: var(--surface-2);
+  background: var(--surface);
   border-bottom: 1px solid var(--border);
   box-shadow: var(--shadow-1);
   color: var(--text);
@@ -301,40 +302,55 @@ div.g_content {
 
 #layout-tabs {
   background: var(--surface);
-  border-bottom: 1px solid var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-1);
+  margin: 0 0 var(--space-3) !important;
+  min-height: 0;
+  padding: 2px;
+  text-align: left;
 }
 
 #layout-tabs ul.main-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
   margin: 0;
-  padding: 0 var(--space-3);
+  padding: 0;
+  text-align: left;
 }
 
 #layout-tabs ul.main-tabs > li {
   background: transparent;
   border: 0;
-  border-bottom: 2px solid transparent;
-  border-radius: 0;
+  border-radius: var(--radius-sm);
+  float: none;
   margin: 0;
 }
 
 #layout-tabs ul.main-tabs > li > a {
+  border-radius: var(--radius-sm);
   color: var(--text-dim);
   display: block;
-  padding: var(--space-2) var(--space-4);
+  line-height: 1.3;
+  padding: 5px 10px;
   text-decoration: none;
 }
 
 #layout-tabs ul.main-tabs > li:hover {
-  background: var(--primary-softer);
+  background: var(--primary-soft);
+}
+
+#layout-tabs ul.main-tabs > li:hover > a {
+  color: var(--text);
 }
 
 #layout-tabs ul.main-tabs > li.selected {
-  background: transparent;
-  border-bottom-color: var(--primary);
+  background: var(--primary);
 }
 
 #layout-tabs ul.main-tabs > li.selected > a {
-  color: var(--primary);
+  color: var(--on-primary);
   font-weight: 600;
 }
 
@@ -386,6 +402,11 @@ div.g_content {
 #layout-menu li.sub-menu ul li a:hover,
 #layout-menu li.sub-menu ul li a:focus {
   background: var(--primary-soft);
+  color: var(--text) !important;
+}
+
+#layout-menu li.sub-menu ul li a:hover::before,
+#layout-menu li.sub-menu ul li a:focus::before {
   color: var(--primary-hover) !important;
 }
 
@@ -401,7 +422,26 @@ div.g_content {
 
 /* Search box */
 #layout-search {
+  background-color: var(--surface) !important;
+  border-bottom: 1px solid var(--border);
+  box-sizing: border-box;
   color: var(--text);
+}
+
+/* Promotional banners live beside the logo. Keep them, but fit the app bar. */
+#layout-search > a {
+  border-radius: var(--radius-sm);
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: middle;
+}
+
+#layout-search > a > img,
+#layout-search > img {
+  border-radius: var(--radius-sm);
+  display: block;
+  max-height: 48px;
+  width: auto;
 }
 
 /* The default layout uses div.search as a full-width transparent wrapper:
@@ -413,11 +453,12 @@ div.g_content {
 }
 
 #layout-search .search form > div {
-  background: var(--surface);
+  background: var(--surface-2);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow-1);
-  padding: var(--space-1);
+  padding: 2px;
+  top: 20px;
 }
 
 #layout-search .search form > div:focus-within {
@@ -431,7 +472,8 @@ div.g_content {
 
 #layout-search a.advsearch {
   color: var(--text-dim);
-  font-size: 0.95em;
+  font-size: 0.85em;
+  top: 7px;
 }
 
 #layout-search a.advsearch:hover {
@@ -476,6 +518,21 @@ div.g_content {
 #layout-main ul.tabs li a {
   color: var(--text-dim);
   padding: var(--space-1) var(--space-3);
+}
+
+#layout-main div.tabbed_pane ul.tabs,
+#layout-main div.tabbed_pane_cfg ul.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 0;
+}
+
+#layout-main div.tabbed_pane ul.tabs li,
+#layout-main div.tabbed_pane_cfg ul.tabs li {
+  display: block;
+  float: none;
+  margin: 0;
 }
 
 #layout-main div.tabbed_pane ul.tabs li.selected,
@@ -869,9 +926,26 @@ a.button:hover {
   color: var(--primary-hover);
 }
 
+#layout-main .edit_actions,
+#layout-main .topic_actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  justify-content: flex-end;
+}
+
+#layout-main .edit_actions > span,
+#layout-main .topic_actions > span {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
 #layout-main .edit_actions > span > *,
 #layout-main .topic_actions > span > * {
-  margin: 0 var(--space-1) var(--space-1) 0;
+  margin: 0 !important;
 }
 
 #layout-main .format-buttons .f_button {
@@ -1721,32 +1795,49 @@ textarea:focus-visible,
   #layout-menu {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow-1);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-2);
     box-sizing: border-box;
-    padding: var(--space-1);
+    padding: 4px;
+  }
+
+  #layout-menu li.sub-menu {
+    background: transparent;
+    border: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  #layout-menu li.sub-menu + li.sub-menu {
+    border-top: 1px solid var(--border);
+    margin-top: 2px;
+    padding-top: 2px;
   }
 
   #layout-menu li.sub-menu > span.tab {
     background: transparent;
     border: 0;
     border-radius: 0;
-    color: var(--text-dim) !important;
-    font-size: 0.85em;
-    letter-spacing: 0.05em;
+    color: var(--primary) !important;
+    display: block;
+    font-size: 0.78em;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.3;
     margin: 0;
-    padding: 5px 7px 2px;
+    padding: 7px 8px 3px;
+    position: relative;
     text-transform: uppercase;
   }
 
   #layout-menu li.sub-menu > span.tab:hover {
     background: transparent;
     border-color: transparent;
-    color: var(--text) !important;
+    color: var(--primary-hover) !important;
   }
 
   #layout-menu li.sub-menu > span.tab::before {
-    color: var(--text-dim);
+    color: var(--primary);
   }
 
   #layout-menu li.sub-menu ul {
@@ -1755,22 +1846,90 @@ textarea:focus-visible,
     border-radius: 0;
     box-shadow: none;
     margin: 0;
-    padding: 0 0 var(--space-1);
+    padding: 0 0 2px;
+  }
+
+  #layout-menu li.sub-menu ul li {
+    background: transparent;
+    border: 0;
+    margin: 0;
+    padding: 0;
   }
 
   #layout-menu li.sub-menu ul li a,
   #layout-menu li.sub-menu ul li a:link,
   #layout-menu li.sub-menu ul li a:visited {
+    align-items: center;
     border-radius: var(--radius-sm);
-    display: block;
-    line-height: 1.45;
-    min-height: 20px;
+    box-sizing: border-box;
+    color: var(--text) !important;
+    display: flex;
+    font-family: var(--font) !important;
+    font-size: 0.95em;
+    gap: 6px;
+    height: auto;
+    line-height: 1.3;
+    margin: 0;
+    min-height: 24px;
     padding: 2px 7px;
+    width: 100%;
+  }
+
+  #layout-menu li.sub-menu ul li a::before {
+    color: var(--primary) !important;
+    flex: 0 0 16px;
+    font-family: "Font Awesome 5 Pro", Arial, Helvetica, sans-serif !important;
+    font-size: 1.05em;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1;
+    text-align: center;
+    width: 16px;
+  }
+
+  #layout-menu li.sub-menu ul li a span {
+    font-family: var(--font);
+    padding: 0 !important;
+  }
+
+  #layout-menu li.sub-menu ul li:hover {
+    background: transparent !important;
   }
 
   #layout-menu li.sub-menu ul li a:hover,
-  #layout-menu li.sub-menu ul li a:focus {
-    background: var(--primary-soft);
+  #layout-menu li.sub-menu ul li a:focus,
+  #layout-menu li.sub-menu ul li.selected > a {
+    background: var(--primary-active) !important;
+    box-shadow: inset 2px 0 0 var(--primary);
+    color: var(--text) !important;
+  }
+
+  #layout-menu li.sub-menu ul li a:hover::before,
+  #layout-menu li.sub-menu ul li a:focus::before,
+  #layout-menu li.sub-menu ul li.selected > a::before {
+    color: var(--primary-hover) !important;
+  }
+
+  #layout-menu li.sub-menu ul li.user-xname,
+  #layout-menu li.sub-menu ul li.user-xpass {
+    padding: 2px 5px 0;
+  }
+
+  #layout-menu li.sub-menu ul li.user-xauth {
+    padding: 3px 5px 4px;
+  }
+
+  #layout-menu li.sub-menu ul li.user-xname input,
+  #layout-menu li.sub-menu ul li.user-xpass input,
+  #layout-menu li.sub-menu ul li.user-xauth input {
+    box-sizing: border-box;
+    width: 100%;
+  }
+
+  #layout-menu li.sub-menu ul li.user-xauth input,
+  #layout-menu li.sub-menu ul li.user-xauth button {
+    min-height: 24px;
+    width: 100%;
   }
 }
 
@@ -1778,6 +1937,12 @@ textarea:focus-visible,
   #anidb #layout-menu {
     background: transparent !important;
     border-bottom: 1px solid var(--border);
+  }
+
+  #anidb:not(.nodropdownmenu) #layout-menu > li {
+    padding-left: 0.75em;
+    padding-right: 0.75em;
+    white-space: nowrap;
   }
 
   #anidb #layout-menu li.sub-menu > span.tab {
@@ -1792,6 +1957,14 @@ textarea:focus-visible,
   #anidb:not(.nodropdownmenu) #layout-menu li.sub-menu:hover span.tab {
     background-color: var(--surface-2) !important;
     color: var(--primary-hover) !important;
+  }
+}
+
+@media (max-width: 600px) {
+  #anidb:not(.nodropdownmenu) #layout-menu > li {
+    font-size: 0.9em;
+    padding-left: 0.55em;
+    padding-right: 0.55em;
   }
 }
 
@@ -1834,6 +2007,7 @@ textarea:focus-visible,
     --link-visited: #6A4C93;
     --primary-soft: rgba(21, 101, 192, 0.08);
     --primary-softer: rgba(21, 101, 192, 0.05);
+    --primary-active: rgba(21, 101, 192, 0.14);
     --success-soft: rgba(46, 125, 50, 0.08);
     --warning-soft: rgba(239, 108, 0, 0.08);
     --error-soft: rgba(198, 40, 40, 0.08);
