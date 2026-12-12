@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow">
+<title>AniDB Material Compact</title>
+<style>
+  :root {
+    --bg: #121212;
+    --surface: #1E1E1E;
+    --surface-2: #252525;
+    --surface-3: #2C2C2C;
+    --text: #E6E6E6;
+    --text-dim: #A8A8A8;
+    --border: #333333;
+    --primary: #82B1FF;
+    --primary-hover: #A7C8FF;
+    --success: #81C784;
+    --warning: #FFB74D;
+    --error: #E57373;
+    --radius: 8px;
+    --shadow: 0 2px 8px rgba(0,0,0,.5);
+    --mono: "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); color-scheme: dark; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 15px/1.55 Roboto, "Segoe UI", Arial, Helvetica, sans-serif;
+  }
+  a { color: var(--primary); text-decoration: none; }
+  a:hover { color: var(--primary-hover); text-decoration: underline; }
+  .wrap { width: min(880px, calc(100% - 32px)); margin: 0 auto; padding: 48px 0 56px; }
+  .eyebrow {
+    color: var(--primary); font-size: 12px; font-weight: 700;
+    letter-spacing: .12em; text-transform: uppercase; margin: 0 0 10px;
+  }
+  h1 { font-size: clamp(28px, 6vw, 46px); line-height: 1.1; margin: 0 0 12px; }
+  .lead { color: var(--text-dim); font-size: 17px; max-width: 640px; margin: 0 0 26px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 34px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    min-height: 40px; padding: 0 18px; border-radius: 6px;
+    border: 1px solid var(--border); background: var(--surface-2);
+    color: var(--text); font: inherit; font-weight: 600; cursor: pointer;
+  }
+  .btn:hover { background: var(--surface-3); color: var(--primary-hover); text-decoration: none; }
+  .btn.primary { background: var(--primary); border-color: var(--primary); color: #0B1220; }
+  .btn.primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); color: #0B1220; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); box-shadow: var(--shadow);
+    margin: 0 0 16px; overflow: hidden;
+  }
+  .card h2 {
+    margin: 0; padding: 10px 16px; background: var(--surface-2);
+    border-bottom: 1px solid var(--border); font-size: 15px;
+  }
+  .card .body { padding: 16px; }
+  .steps { margin: 0; padding-left: 22px; }
+  .steps li { margin: 0 0 8px; }
+  code, kbd {
+    background: #171717; border: 1px solid var(--border); border-radius: 4px;
+    padding: 1px 5px; font-family: var(--mono); font-size: .9em; color: #CFD8DC;
+  }
+  pre {
+    margin: 0; padding: 14px 16px; overflow: auto;
+    background: #0F1215; border: 1px solid var(--border); border-radius: 6px;
+    color: #CFD8DC; font: 13px/1.5 var(--mono);
+  }
+  .palette { display: grid; grid-template-columns: repeat(auto-fit, minmax(82px, 1fr)); gap: 8px; }
+  .swatch { border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+  .swatch i { display: block; height: 34px; }
+  .swatch span { display: block; padding: 5px 6px; font: 11px/1.2 var(--mono); color: var(--text-dim); background: #171717; }
+  .preview { padding: 0; }
+  .preview .g_section { margin: 0; border: 0; background: transparent; }
+  .preview .g_section > h2 {
+    margin: 0; padding: 8px 12px; background: var(--surface-2);
+    border-bottom: 1px solid var(--border); font-size: 14px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 5px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+  th { background: #202020; color: var(--text-dim); font-weight: 600; white-space: nowrap; }
+  tbody tr:nth-child(even) { background: #1B1B1B; }
+  tbody tr:hover { background: #202A36; }
+  td.num { text-align: center; color: var(--text-dim); white-space: nowrap; }
+  .state { color: var(--success); font-weight: 600; }
+  .tag {
+    display: inline-block; padding: 1px 8px; border: 1px solid var(--border);
+    border-radius: 999px; background: var(--surface-2); color: var(--text-dim); font-size: 12px;
+  }
+  .note { color: var(--text-dim); font-size: 13px; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  footer { margin-top: 30px; color: var(--text-dim); font-size: 12px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); display: inline-block; margin-right: 6px; }
+  @media (max-width: 680px) {
+    .wrap { padding-top: 32px; }
+    .split { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="eyebrow">User CSS · AniDB</p>
+  <h1>AniDB Material Compact</h1>
+  <p class="lead">A compact dark Material Design skin for anidb.net. Single CSS file, no external fonts, images or JavaScript required.</p>
+
+  <div class="actions">
+    <a class="btn primary" href="anidb-material-compact.css" download>Download CSS</a>
+    <button class="btn" id="copy" type="button">Copy CSS</button>
+    <a class="btn" href="anidb-material-compact.css" target="_blank" rel="noopener">View raw</a>
+  </div>
+
+  <section class="card">
+    <h2>Installation</h2>
+    <div class="body">
+      <ol class="steps">
+        <li>Open AniDB and go to your <strong>Profile → Settings → User CSS</strong>.</li>
+        <li>Paste the full contents of <code>anidb-material-compact.css</code>.</li>
+        <li>Save. The theme is appended after the default <code>anidbstyle3</code> stylesheet.</li>
+      </ol>
+      <p class="note">No HTML, JS or site files need to be changed. Optional light-theme, banner-hiding, extra-density and watched-highlight blocks are at the end of the file and are commented out.</p>
+    </div>
+  </section>
+
+  <div class="split">
+    <section class="card">
+      <h2>Palette</h2>
+      <div class="body">
+        <div class="palette">
+          <div class="swatch"><i style="background:#121212"></i><span>#121212</span></div>
+          <div class="swatch"><i style="background:#1E1E1E"></i><span>#1E1E1E</span></div>
+          <div class="swatch"><i style="background:#252525"></i><span>#252525</span></div>
+          <div class="swatch"><i style="background:#E6E6E6"></i><span>#E6E6E6</span></div>
+          <div class="swatch"><i style="background:#A8A8A8"></i><span>#A8A8A8</span></div>
+          <div class="swatch"><i style="background:#333333"></i><span>#333333</span></div>
+          <div class="swatch"><i style="background:#82B1FF"></i><span>#82B1FF</span></div>
+          <div class="swatch"><i style="background:#81C784"></i><span>#81C784</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Compact table preview</h2>
+      <div class="body preview">
+        <table>
+          <thead><tr><th>Title</th><th>Eps</th><th>State</th></tr></thead>
+          <tbody>
+            <tr><td><a href="#">Example anime</a></td><td class="num">12 / 12</td><td class="state">Complete</td></tr>
+            <tr><td><a href="#">Another series</a></td><td class="num">4 / 24</td><td>Watching</td></tr>
+            <tr><td><a href="#">Third title</a></td><td class="num">1 / 13</td><td>Stalled</td></tr>
+          </tbody>
+        </table>
+        <div class="body" style="padding-top:10px">
+          <span class="tag">action</span>
+          <span class="tag">drama</span>
+          <span class="tag">sci-fi</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>What is covered</h2>
+    <div class="body">
+      <p style="margin-top:0">Home and search, anime pages, MyList, forum, profiles, preferences, forms, tables, menus, relation graphs, status messages and scrollbars.</p>
+      <p class="note" style="margin-bottom:0"><span class="dot"></span>Tested at 1400 px, 900 px and 390 px against the current official <code>anidbstyle3</code> stylesheet.</p>
+    </div>
+  </section>
+
+  <footer>
+    Unlisted page: not indexed and not linked from anywhere. Anyone with the URL can access it.
+  </footer>
+</main>
+
+<script>
+  const copy = document.getElementById('copy');
+  copy.addEventListener('click', async () => {
+    try {
+      const css = await (await fetch('anidb-material-compact.css')).text();
+      await navigator.clipboard.writeText(css);
+      copy.textContent = 'Copied';
+      setTimeout(() => { copy.textContent = 'Copy CSS'; }, 1600);
+    } catch (e) {
+      copy.textContent = 'Open raw and copy';
+    }
+  });
+</script>
+</body>
+</html>

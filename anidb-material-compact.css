@@ -1,0 +1,1853 @@
+/* ==========================================================================
+   AniDB Material Compact
+   Dark, compact Material Design skin for anidb.net
+   Target: profile -> User CSS (appended after anidbstyle3)
+   No HTML, JS, external fonts or external images required.
+   ========================================================================== */
+
+/* ==========================================================================
+   1. VARIABLES
+   ========================================================================== */
+:root {
+  /* Core palette */
+  --bg: #121212;
+  --surface: #1E1E1E;
+  --surface-2: #252525;
+  --surface-3: #2C2C2C;
+  --text: #E6E6E6;
+  --text-dim: #A8A8A8;
+  --border: #333333;
+  --primary: #82B1FF;
+  --primary-hover: #A7C8FF;
+  --success: #81C784;
+  --warning: #FFB74D;
+  --error: #E57373;
+
+  /* Derived */
+  --on-primary: #0B1220;
+  --input-bg: #171717;
+  --link-visited: #93A9C9;
+  --primary-soft: rgba(130, 177, 255, 0.10);
+  --primary-softer: rgba(130, 177, 255, 0.06);
+  --success-soft: rgba(129, 199, 132, 0.12);
+  --warning-soft: rgba(255, 183, 77, 0.12);
+  --error-soft: rgba(229, 115, 115, 0.12);
+
+  /* Shape */
+  --radius-sm: 4px;
+  --radius: 6px;
+  --radius-lg: 10px;
+  --radius-pill: 999px;
+
+  /* Elevation */
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.30);
+  --shadow-2: 0 2px 6px rgba(0, 0, 0, 0.55), 0 1px 2px rgba(0, 0, 0, 0.40);
+
+  /* Spacing */
+  --space-1: 2px;
+  --space-2: 4px;
+  --space-3: 6px;
+  --space-4: 8px;
+  --space-5: 12px;
+  --space-6: 16px;
+  --row-pad-y: 3px;
+  --row-pad-x: 7px;
+
+  /* Type */
+  --font: Roboto, "Segoe UI", Arial, Helvetica, sans-serif;
+  --mono: "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  color-scheme: dark;
+}
+
+/* ==========================================================================
+   2. TARGETED RESET
+   ========================================================================== */
+html {
+  background: var(--bg) !important;
+  font-size: 75%;          /* 12px base; AniDB default is ~10.5px */
+  line-height: 1.45;
+  color: var(--text);
+  scrollbar-color: #3B3B3B var(--bg);
+  scrollbar-width: thin;
+}
+
+body {
+  margin: 0;
+  background: var(--bg) !important;
+  background-image: none !important;
+  color: var(--text);
+  font-family: var(--font);
+}
+
+img { border: 0; }
+hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: var(--space-4) 0;
+}
+::selection {
+  background: rgba(130, 177, 255, 0.30);
+  color: #FFFFFF;
+}
+
+/* ==========================================================================
+   3. TYPOGRAPHY
+   ========================================================================== */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text);
+  font-family: var(--font);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+#layout-main h1 {
+  font-size: 1.65em;
+  margin: 0 0 var(--space-4);
+}
+
+#layout-main > h1 {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-1);
+  font-size: 1.55em;
+  margin-bottom: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+}
+
+#layout-main > h1 a {
+  color: var(--text);
+}
+
+#layout-main h2 { font-size: 1.25em; }
+#layout-main h3 { font-size: 1.10em; }
+#layout-main h4 { font-size: 1.00em; }
+#layout-main h5,
+#layout-main h6 { font-size: 0.95em; color: var(--text-dim); }
+
+small,
+.small,
+.g_small {
+  color: var(--text-dim);
+}
+
+strong, b { color: #F2F2F2; }
+
+/* ==========================================================================
+   4. LAYOUT
+   ========================================================================== */
+#layout-nav,
+#layout-search,
+#layout-content,
+#layout-main {
+  background-color: transparent;
+}
+
+#layout-content {
+  background: transparent !important;
+  color: var(--text);
+}
+
+#layout-main {
+  color: var(--text);
+  font-family: var(--font);
+}
+
+#layout-hint {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-dim);
+  padding: var(--space-2) var(--space-3);
+}
+
+div.g_content {
+  background: transparent;
+  color: var(--text);
+}
+
+/* Section as a compact Material card. Width/margins are left to AniDB. */
+#layout-main .g_section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-1);
+  margin-bottom: var(--space-3);
+  text-align: left;
+}
+
+#layout-main .g_section > h2,
+#layout-main .g_section > form > h2 {
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border) !important;
+  border-radius: var(--radius) var(--radius) 0 0;
+  color: var(--text);
+  font-size: 1.10em;
+  margin: 0;
+  padding: var(--space-2) var(--space-4);
+  text-align: left;
+}
+
+#layout-main .g_section > h2 > span,
+#layout-main .g_section > form > h2 > span {
+  padding: 0;
+}
+
+#layout-main .g_section > h2 a,
+#layout-main .g_section > form > h2 a {
+  color: var(--text);
+}
+
+#layout-main .g_section > h6 {
+  color: var(--text-dim);
+  margin: var(--space-2) var(--space-4);
+}
+
+#layout-main .g_bubble {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+#layout-main .g_bubble.stripe:nth-child(even),
+#layout-main li.g_odd,
+#layout-main div.g_odd,
+#layout-main tr.g_odd {
+  background-color: #1B1B1B;
+}
+
+#layout-main tr.g_odd > td {
+  background-color: #1B1B1B;
+}
+
+#layout-main .g_bubblewrap,
+#layout-main .g_definitionlist,
+#layout-main .g_segmentlist,
+#layout-main .g_list,
+#layout-main ul.g_list {
+  color: var(--text);
+}
+
+#layout-main ul.g_list li {
+  background: var(--surface-2);
+  border-color: var(--border);
+}
+
+#layout-main ul.g_list li.g_odd {
+  background: #1B1B1B;
+}
+
+#layout-main ul.g_list li:hover,
+#layout-main ul.g_list li.selected {
+  background: var(--primary-soft);
+}
+
+#layout-main ul.g_list li a {
+  color: var(--primary);
+}
+
+#layout-main .g_timedentry {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3) var(--space-4);
+}
+
+#layout-main .g_timedentry h4 {
+  color: var(--primary);
+  margin-top: 0;
+}
+
+#layout-main .g_definitionlist tr th,
+#layout-main .g_segmentlist tr th {
+  background: var(--surface-2);
+  color: var(--text-dim);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   5. HEADER / NAVIGATION / MENUS
+   ========================================================================== */
+#layout-nav {
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow-1);
+  color: var(--text);
+}
+
+#layout-nav a {
+  color: var(--text);
+}
+
+#layout-nav a:hover {
+  color: var(--primary-hover);
+}
+
+#layout-tabs {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+#layout-tabs ul.main-tabs {
+  margin: 0;
+  padding: 0 var(--space-3);
+}
+
+#layout-tabs ul.main-tabs > li {
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  margin: 0;
+}
+
+#layout-tabs ul.main-tabs > li > a {
+  color: var(--text-dim);
+  display: block;
+  padding: var(--space-2) var(--space-4);
+  text-decoration: none;
+}
+
+#layout-tabs ul.main-tabs > li:hover {
+  background: var(--primary-softer);
+}
+
+#layout-tabs ul.main-tabs > li.selected {
+  background: transparent;
+  border-bottom-color: var(--primary);
+}
+
+#layout-tabs ul.main-tabs > li.selected > a {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* Left / mobile main menu */
+#layout-menu {
+  background: transparent;
+  color: var(--text);
+}
+
+#layout-menu > li,
+#layout-menu li.sub-menu {
+  background: transparent;
+}
+
+#layout-menu li.sub-menu > span.tab {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text) !important;
+  margin-bottom: var(--space-1);
+  padding: var(--space-2) var(--space-3);
+}
+
+#layout-menu li.sub-menu > span.tab:hover {
+  background: var(--surface-2);
+  border-color: #3F3F3F;
+}
+
+#layout-menu li.sub-menu > span.tab::before {
+  color: var(--primary);
+}
+
+#layout-menu li.sub-menu ul {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-2);
+  padding: var(--space-1);
+}
+
+#layout-menu li.sub-menu ul li a,
+#layout-menu li.sub-menu ul li a:link,
+#layout-menu li.sub-menu ul li a:visited {
+  border-radius: 3px;
+  color: var(--text) !important;
+  padding: var(--space-1) var(--space-2);
+}
+
+#layout-menu li.sub-menu ul li a:hover,
+#layout-menu li.sub-menu ul li a:focus {
+  background: var(--primary-soft);
+  color: var(--primary-hover) !important;
+}
+
+#layout-menu li.sub-menu ul li.user-xname input,
+#layout-menu li.sub-menu ul li.user-xpass input,
+#layout-menu li.sub-menu ul li.user-xauth input {
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text);
+  max-width: 100%;
+}
+
+/* Search box */
+#layout-search {
+  color: var(--text);
+}
+
+#layout-search .search {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0;
+}
+
+#layout-search .search input.text {
+  background-color: var(--input-bg);
+}
+
+#layout-search a.advsearch {
+  color: var(--text-dim);
+  font-size: 0.95em;
+}
+
+#layout-search a.advsearch:hover {
+  color: var(--primary-hover);
+}
+
+#layout-search ul.quicksearch {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-2);
+}
+
+#layout-search ul.quicksearch li {
+  color: var(--text);
+}
+
+#layout-search ul.quicksearch li.focus,
+#layout-search ul.quicksearch li:hover {
+  background: var(--primary-soft);
+  color: var(--primary-hover);
+}
+
+#layout-search ul.quicksearch .g_bubble.stripe {
+  background: var(--surface-3);
+}
+
+/* In-page tabs */
+#layout-main ul.tabs {
+  border-bottom: 1px solid var(--border);
+  margin: var(--space-2) 0 0;
+}
+
+#layout-main ul.tabs li {
+  background: transparent;
+  border: 1px solid transparent;
+  border-bottom: 0;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  margin: 0 2px -1px 0;
+}
+
+#layout-main ul.tabs li a {
+  color: var(--text-dim);
+  padding: var(--space-1) var(--space-3);
+}
+
+#layout-main div.tabbed_pane ul.tabs li.selected,
+#layout-main div.tabbed_pane_cfg ul.tabs li.selected {
+  background: var(--surface-2);
+  border-color: var(--border);
+}
+
+#layout-main div.tabbed_pane ul.tabs li:hover,
+#layout-main div.tabbed_pane_cfg ul.tabs li:hover {
+  background: var(--primary-softer);
+}
+
+/* Account tabs (login / signup) */
+#layout-main .g_account ul.tabs li {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-bottom: 2px solid var(--border);
+  color: var(--text);
+  font-size: 1em;
+}
+
+#layout-main .g_account ul.tabs li a {
+  color: var(--text);
+}
+
+#layout-main .g_account ul.tabs li:hover {
+  background: var(--surface-3);
+}
+
+#layout-main .g_account ul.tabs li:hover a {
+  color: var(--primary-hover);
+}
+
+#layout-main .g_account ul.tabs li.signup {
+  background: var(--surface-2);
+  border-bottom: 0;
+}
+
+#layout-main .g_account ul.tabs li.signup a {
+  color: var(--primary);
+}
+
+#layout-main ul.tabs li.selected a {
+  color: var(--primary);
+}
+
+/* Pagination */
+#layout-main .pagination a,
+#layout-main .pagination span {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text);
+  display: inline-block;
+  min-width: 20px;
+  padding: 1px 5px;
+  text-align: center;
+  text-decoration: none;
+}
+
+#layout-main .pagination a:hover {
+  background: var(--primary-soft);
+  color: var(--primary-hover);
+}
+
+#layout-main .pagination .current,
+#layout-main .pagination strong {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+
+/* ==========================================================================
+   6. LINKS / CONTENT COMPONENTS
+   ========================================================================== */
+a,
+a:link {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+a:visited {
+  color: var(--link-visited);
+}
+
+a:hover {
+  color: var(--primary-hover);
+  text-decoration: underline;
+}
+
+#layout-main .desc,
+#layout-main .g_section.desc {
+  color: var(--text);
+  line-height: 1.55;
+}
+
+#layout-main .desc a {
+  color: var(--primary);
+}
+
+#layout-main ul.links_top {
+  margin: var(--space-2) 0 var(--space-4);
+}
+
+#layout-main ul.links_top li a {
+  color: var(--text-dim);
+  font-size: 0.95em;
+}
+
+#layout-main ul.links_top li a:hover {
+  color: var(--primary-hover);
+}
+
+/* Messages and notices */
+#layout-main .g_msg {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-left-width: 3px;
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  padding: var(--space-2) var(--space-4);
+}
+
+#layout-main .g_msg.error {
+  background: var(--error-soft);
+  border-left-color: var(--error);
+}
+
+#layout-main .g_msg.warning {
+  background: var(--warning-soft);
+  border-left-color: var(--warning);
+}
+
+#layout-main .g_msg.note {
+  background: rgba(255, 235, 59, 0.08);
+  border-left-color: #FFF176;
+}
+
+#layout-main .g_msg.success {
+  background: var(--success-soft);
+  border-left-color: var(--success);
+}
+
+#layout-main .g_bubble.rules {
+  background: var(--error-soft);
+  border: 1px solid rgba(229, 115, 115, 0.35);
+  border-left: 3px solid var(--error);
+}
+
+/* ==========================================================================
+   7. TABLES
+   ========================================================================== */
+#layout-main table {
+  border-color: var(--border);
+  color: var(--text);
+}
+
+#layout-main th,
+#layout-main td {
+  border-color: var(--border);
+  padding: var(--row-pad-y) var(--row-pad-x);
+  vertical-align: top;
+}
+
+#layout-main table,
+#layout-main th,
+#layout-main td {
+  border-color: var(--border) !important;
+}
+
+#layout-main table th {
+  text-align: center;
+}
+
+#layout-main td.action,
+#layout-main td.check,
+#layout-main td.date,
+#layout-main td.icon,
+#layout-main td.ignore,
+#layout-main td.number.eps,
+#layout-main td.rating,
+#layout-main td.state,
+#layout-main td.stats,
+#layout-main td.type,
+#layout-main td.vote {
+  text-align: center;
+}
+
+#layout-main td.title,
+#layout-main td.name,
+#layout-main td.source,
+#layout-main .g_definitionlist tr th {
+  text-align: left;
+}
+
+#layout-main tr.header th,
+#layout-main thead th {
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  font-variant: normal;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+#layout-main tr.header th a,
+#layout-main th.sortable a {
+  color: var(--text);
+}
+
+#layout-main tr.g_odd > td {
+  background-color: #1B1B1B;
+}
+
+#layout-main tr.g_odd:hover > td,
+#layout-main tr:hover > td {
+  background-color: #202A36;
+}
+
+#layout-main tr.header:hover > th {
+  background: var(--surface-2);
+}
+
+#layout-main td + td,
+#layout-main th + th {
+  border-left-color: var(--border);
+}
+
+#layout-main .g_definitionlist table,
+#layout-main table.g_datatable {
+  border: 1px solid var(--border);
+}
+
+#layout-main .g_definitionlist tr th {
+  border-right: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   8. FORMS
+   ========================================================================== */
+input,
+select,
+textarea,
+button {
+  font-family: inherit;
+  font-size: 1em;
+}
+
+input.text,
+input[type="text"],
+input[type="search"],
+input[type="password"],
+input[type="email"],
+input[type="url"],
+input[type="number"],
+input[type="date"],
+select,
+textarea {
+  background: var(--input-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-sizing: border-box;
+  color: var(--text);
+  line-height: 1.35;
+  min-height: 24px;
+  padding: var(--space-1) var(--space-3);
+}
+
+textarea {
+  min-height: 4em;
+  resize: vertical;
+}
+
+select {
+  padding-right: var(--space-5);
+}
+
+input:disabled,
+select:disabled,
+textarea:disabled,
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(130, 177, 255, 0.20);
+  outline: 0;
+}
+
+#layout-main input.text,
+#layout-main input[type="text"],
+#layout-main input[type="search"],
+#layout-main input[type="password"],
+#layout-main input[type="email"],
+#layout-main input[type="url"],
+#layout-main input[type="number"],
+#layout-main input[type="date"],
+#layout-main select,
+#layout-main textarea,
+#layout-search input.text,
+#layout-search input[type="text"],
+#layout-search select,
+#layout-menu input {
+  background-color: var(--input-bg);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+#layout-main input:focus,
+#layout-main select:focus,
+#layout-main textarea:focus,
+#layout-search input:focus,
+#layout-search select:focus,
+#layout-menu input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(130, 177, 255, 0.20);
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--primary);
+}
+
+/* Buttons: neutral by default, primary for submit/actions */
+input[type="submit"],
+input[type="button"],
+input.button,
+button,
+.g_button a,
+a.button {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  cursor: pointer;
+  display: inline-block;
+  font-weight: 500;
+  line-height: 1.35;
+  min-height: 24px;
+  padding: var(--space-1) var(--space-3);
+  text-decoration: none;
+}
+
+input[type="submit"],
+.g_button a,
+.search .submit,
+button.search {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+  font-weight: 600;
+}
+
+input[type="submit"]:hover,
+.g_button a:hover,
+.search .submit:hover,
+button.search:hover {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+  color: var(--on-primary);
+}
+
+input[type="button"]:hover,
+input.button:hover,
+button:hover,
+a.button:hover {
+  background: var(--surface-3);
+  border-color: #444444;
+  color: var(--primary-hover);
+}
+
+#layout-main .edit_actions > span > *,
+#layout-main .topic_actions > span > * {
+  margin: 0 var(--space-1) var(--space-1) 0;
+}
+
+#layout-main .format-buttons .f_button {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text-dim);
+  min-height: 22px;
+  padding: 0 var(--space-2);
+}
+
+#layout-main div.format-buttons .f_button {
+  background: var(--surface-2);
+  border-color: var(--border);
+  color: var(--text-dim);
+}
+
+#layout-main div.format-buttons .f_button:hover,
+#layout-main div.format-buttons .f_button.selected {
+  background: var(--primary-soft);
+  color: var(--primary-hover);
+}
+
+#layout-main .format-buttons .f_button:hover {
+  background: var(--primary-soft);
+  color: var(--primary-hover);
+}
+
+/* ==========================================================================
+   9. MYLIST
+   ========================================================================== */
+#layout-main table.animelist {
+  border: 1px solid var(--border);
+}
+
+#layout-main table.animelist th {
+  background: var(--surface-2);
+  white-space: nowrap;
+}
+
+#layout-main table.animelist td {
+  padding: 2px var(--space-3);
+}
+
+#layout-main table.animelist td.title {
+  line-height: 1.35;
+}
+
+#layout-main table.animelist td.title a {
+  font-weight: 500;
+}
+
+#layout-main table.animelist td.stats,
+#layout-main table.animelist td.rating,
+#layout-main table.animelist td.vote,
+#layout-main table.animelist td.type {
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+#layout-main table.animelist table.eplist td,
+#layout-main table.animelist table.filelist td,
+#layout-main table.animelist table.eplist th,
+#layout-main table.animelist table.filelist th {
+  padding: 1px 5px;
+}
+
+/* Row states: opaque tints + left accent, no layout change */
+#layout-main table.animelist tr.complete > td {
+  background-color: #1C241E;
+}
+
+#layout-main table.animelist tr.all_watched > td {
+  background-color: #1E2A20;
+}
+
+#layout-main table.animelist tr.dropped > td {
+  background-color: #251C1C;
+}
+
+#layout-main table.animelist tr.stalled > td {
+  background-color: #26221A;
+}
+
+#layout-main table.animelist tr.complete:hover > td {
+  background-color: #25352A;
+}
+
+#layout-main table.animelist tr.all_watched:hover > td {
+  background-color: #273A2B;
+}
+
+#layout-main table.animelist tr.dropped:hover > td {
+  background-color: #352323;
+}
+
+#layout-main table.animelist tr.stalled:hover > td {
+  background-color: #362D1D;
+}
+
+#layout-main table.animelist tr.complete > td:first-child,
+#layout-main table.animelist tr.all_watched > td:first-child {
+  box-shadow: inset 3px 0 0 var(--success);
+}
+
+#layout-main table.animelist tr.dropped > td:first-child {
+  box-shadow: inset 3px 0 0 var(--error);
+}
+
+#layout-main table.animelist tr.stalled > td:first-child {
+  box-shadow: inset 3px 0 0 var(--warning);
+}
+
+#layout-main table.animelist tr.complete td.stats,
+#layout-main table.animelist tr.all_watched td.stats {
+  color: var(--success) !important;
+}
+
+#layout-main table.animelist tr.dropped td.stats {
+  color: var(--error);
+}
+
+#layout-main table.animelist tr.stalled td.stats {
+  color: var(--warning);
+}
+
+#layout-main tr.mylist > td,
+#layout-main tr.good > td,
+#layout-main table.animelist tr.mylist > td,
+#layout-main table.eplist tr.good > td,
+#layout-main table.filelist tr.good > td {
+  background-color: #1C2A1E;
+}
+
+#layout-main tr.mylist:hover > td,
+#layout-main tr.good:hover > td,
+#layout-main table.animelist tr.mylist:hover > td,
+#layout-main table.eplist tr.good:hover > td,
+#layout-main table.filelist tr.good:hover > td {
+  background-color: #243A28;
+}
+
+#layout-main table.animelist tr.anime > td {
+  border-top: 1px solid var(--border);
+}
+
+/* AniDB paints "already in MyList" rows/bubbles light green in several pages. */
+#layout-main tr.mylist,
+#layout-main tr.good,
+#layout-main td.mylist,
+#layout-main .g_bubble.mylist {
+  background-color: #1C2A1E !important;
+}
+
+#layout-main tr.mylist:hover,
+#layout-main tr.good:hover,
+#layout-main .g_bubble.mylist:hover {
+  background-color: #243A28 !important;
+}
+
+#layout-main ins {
+  background: var(--success-soft);
+  color: var(--text);
+}
+
+/* MyList filters: current .g_filter and legacy .mylist_menu */
+#layout-main .g_filter,
+#layout-main .g_menu.mylist_menu {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+}
+
+#layout-main .g_filter ul,
+#layout-main .g_menu.mylist_menu ul {
+  margin: var(--space-1) 0;
+  padding: 0;
+}
+
+#layout-main .g_filter li,
+#layout-main .g_menu.mylist_menu li {
+  margin: 0 var(--space-2) var(--space-1) 0;
+}
+
+#layout-main .g_filter .selected,
+#layout-main .g_filter .selected a,
+#layout-main .g_menu.mylist_menu .selected,
+#layout-main .g_menu.mylist_menu .selected a {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+#layout-main .g_filter .flap,
+#layout-main .g_filter .settings {
+  color: var(--text-dim);
+}
+
+#layout-main .g_filter .flap {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-1);
+  color: var(--text);
+}
+
+#layout-main .g_filter .filestatefilters,
+#layout-main .g_filter .wishlistfilters {
+  border-top: 1px solid var(--border);
+  margin-top: var(--space-2);
+  padding-top: var(--space-2);
+}
+
+/* Action bars and jump lists */
+#layout-main .g_actionlist,
+#layout-main .g_actionlist.mylist_action {
+  align-items: center;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin: var(--space-2) 0;
+  padding: var(--space-1) var(--space-3);
+}
+
+#layout-main ul.g_jumplist {
+  margin: var(--space-2) 0;
+}
+
+#layout-main ul.g_jumplist li a {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  color: var(--text-dim);
+  display: inline-block;
+  margin: 0 var(--space-1) var(--space-1) 0;
+  padding: 0 var(--space-2);
+}
+
+#layout-main ul.g_jumplist li a:hover {
+  background: var(--primary-soft);
+  color: var(--primary-hover);
+}
+
+/* ==========================================================================
+   10. ANIME PAGE
+   ========================================================================== */
+#layout-main div.anime_all > h1 {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: var(--space-2);
+}
+
+#layout-main .g_section.info {
+  background: var(--surface);
+}
+
+#layout-main .g_section.info .g_definitionlist tr th,
+#layout-main .g_section.info table th {
+  text-align: left;
+}
+
+#layout-main .info .g_bubble {
+  background: var(--surface-2);
+  border-color: var(--border);
+}
+
+#layout-main .info div.block > div.image img {
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-2);
+  max-width: 100%;
+}
+
+#layout-main .info div.block > div.data table {
+  background: transparent;
+}
+
+#layout-main .desc {
+  padding: var(--space-3) var(--space-4);
+}
+
+/* Tags as compact chips */
+#layout-main .tagcloud a,
+#layout-main #tagtree .tag a,
+#layout-main .chartag-list a,
+#layout-main .categories a {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  color: var(--text-dim);
+  display: inline-block;
+  font-size: 0.95em;
+  line-height: 1.5;
+  margin: 1px 2px;
+  padding: 0 var(--space-2);
+}
+
+#layout-main .tagcloud a:hover,
+#layout-main #tagtree .tag a:hover,
+#layout-main .chartag-list a:hover,
+#layout-main .categories a:hover {
+  background: var(--primary-soft);
+  border-color: rgba(130, 177, 255, 0.35);
+  color: var(--primary-hover);
+  text-decoration: none;
+}
+
+/* Episodes / files / credits */
+#layout-main table.eplist,
+#layout-main table.filelist,
+#layout-main table.stafflist,
+#layout-main table.songlist,
+#layout-main table.reviewlist {
+  border: 1px solid var(--border);
+}
+
+#layout-main table.eplist th,
+#layout-main table.filelist th,
+#layout-main table.stafflist th,
+#layout-main table.songlist th,
+#layout-main table.reviewlist th {
+  background: var(--surface-2);
+}
+
+#layout-main table.eplist td,
+#layout-main table.filelist td,
+#layout-main table.stafflist td,
+#layout-main table.songlist td,
+#layout-main table.reviewlist td {
+  padding: 2px var(--space-3);
+}
+
+#layout-main table.filelist tr.good > td {
+  background-color: var(--success-soft);
+}
+
+#layout-main table.filelist tr.virtual > td {
+  color: var(--text-dim);
+}
+
+#layout-main table.filelist tr.undumped > td {
+  color: var(--warning);
+}
+
+#layout-main td.source { color: var(--text-dim); }
+#layout-main td.action.episode a { color: var(--primary); }
+
+/* Group / state colours */
+#layout-main td.state.complete,
+#layout-main td.state.finished { color: var(--success); }
+
+#layout-main td.state.dropped { color: var(--error); }
+#layout-main td.state.stalled { color: var(--warning); }
+#layout-main td.state.unknown { color: var(--text-dim); }
+
+#layout-main td.epbar div.done {
+  background: var(--success);
+  border-radius: 2px;
+}
+
+#layout-main td.epbar div.notdone {
+  background: var(--surface-3);
+  border-radius: 2px;
+}
+
+#layout-main td.epbar div.done.mylist {
+  background: var(--primary);
+}
+
+/* Relation graph and highcharts */
+#layout-main div.relationgraph,
+#layout-main div.relations,
+#layout-main .g_bubble.graph {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+#layout-main .g_bubble.graph div.header {
+  background: var(--surface-3);
+  border-bottom: 1px solid var(--border);
+}
+
+#layout-main .g_bubble.graph div.row {
+  border-bottom: 1px solid var(--border);
+}
+
+#layout-main .highcharts-axis-labels text,
+#layout-main .highcharts-data-labels text,
+#layout-main .highcharts-legend-item text {
+  fill: var(--text-dim) !important;
+}
+
+#layout-main .highcharts-axis-line,
+#layout-main .highcharts-tick {
+  stroke: #454545 !important;
+}
+
+#layout-main .highcharts-grid-line {
+  stroke: var(--border) !important;
+}
+
+#layout-main .highcharts-tooltip > rect,
+#layout-main .highcharts-tooltip-box {
+  fill: var(--surface-3) !important;
+  stroke: var(--border) !important;
+}
+
+#layout-main .highcharts-tooltip text,
+#layout-main .highcharts-tooltip .highcharts-header {
+  fill: var(--text) !important;
+}
+
+/* ==========================================================================
+   11. FORUM
+   ========================================================================== */
+#layout-main div.forum div.g_bubble.navbar {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-3);
+}
+
+#layout-main div.forum ul.topics {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+#layout-main div.forum ul.topics li.row {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: var(--space-2) var(--space-3);
+}
+
+#layout-main div.forum ul.topics li.g_odd.row {
+  background: #1B1B1B;
+}
+
+#layout-main div.forum ul.topics li.row:last-child {
+  border-bottom: 0;
+}
+
+#layout-main div.forum ul.topics li.row:hover {
+  background: #202A36;
+}
+
+#layout-main div.forum ul.topics li.header {
+  background: var(--surface-2);
+  color: var(--text-dim);
+}
+
+#layout-main a.topictitle {
+  color: var(--text);
+  font-weight: 600;
+}
+
+#layout-main a.topictitle:hover {
+  color: var(--primary-hover);
+}
+
+#layout-main div.forum ul.topiclist li.header div.segment {
+  background: var(--surface-2);
+  color: var(--text-dim);
+}
+
+#layout-main div.topic_actions,
+#layout-main div.linklist {
+  color: var(--text-dim);
+}
+
+/* Post layout */
+#layout-main div.postbody {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+}
+
+#layout-main div.postbody div.content {
+  color: var(--text);
+  line-height: 1.55;
+}
+
+#layout-main div.postbody p.author {
+  color: var(--text-dim);
+  font-size: 0.95em;
+}
+
+#layout-main div.postbody div.signature {
+  border-top: 1px solid var(--border);
+  color: var(--text-dim);
+  font-size: 0.92em;
+  margin-top: var(--space-3);
+  padding-top: var(--space-2);
+}
+
+#layout-main div.profile,
+#layout-main div.forum div.profile {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3);
+}
+
+#layout-main div.profile div.user {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+#layout-main div.profile div.joined,
+#layout-main div.profile div.posts,
+#layout-main div.profile div.rank,
+#layout-main div.profile div.title {
+  color: var(--text-dim);
+}
+
+/* Quotes: AniDB forces light backgrounds with !important */
+#layout-main div.g_bubble.quotebody {
+  background: #1B2430 !important;
+  border: 1px solid #2C3A4A !important;
+  border-left: 3px solid var(--primary) !important;
+  border-radius: var(--radius-sm) !important;
+  color: var(--text) !important;
+  margin: var(--space-2) 0 !important;
+  padding: var(--space-2) var(--space-3) !important;
+}
+
+#layout-main div.g_bubble.quotebody div.g_bubble.quotebody {
+  background: #18202A !important;
+  border-left-color: var(--primary-hover) !important;
+}
+
+/* Code blocks */
+#layout-main div.g_bubble.code {
+  background: #0F1215;
+  border: 1px solid var(--border);
+  border-left: 3px solid #555555;
+  border-radius: var(--radius-sm);
+  color: #CFD8DC;
+}
+
+#layout-main div.g_bubble.code div.title {
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+  color: var(--text-dim);
+  padding: var(--space-1) var(--space-2);
+}
+
+#layout-main div.g_bubble.code code {
+  color: #CFD8DC;
+  font-family: var(--mono);
+  font-size: 0.95em;
+}
+
+#layout-main div.g_bubble.showhidecontent {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+/* Posting form */
+#layout-main div.forum div.posting-box,
+#layout-main div.forum div.g_bubble.posting-box,
+#layout-main div.forum div.options-box,
+#layout-main div.forum div.g_bubble.options-box,
+#layout-main div.forum div.preview-box,
+#layout-main div.forum div.g_bubble.preview-box,
+#layout-main div.forum div.submit-box,
+#layout-main div.forum div.g_bubble.submit-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--space-2);
+  padding: var(--space-3);
+}
+
+#layout-main div.posting-box div.topic,
+#layout-main div.posting-box div.field {
+  margin-bottom: var(--space-2);
+}
+
+#layout-main div.posting-box div.field label {
+  color: var(--text-dim);
+}
+
+#layout-main div.quickreply {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3);
+}
+
+#layout-main div.quickreply textarea {
+  width: 100%;
+}
+
+#layout-main span.postdeleted,
+#layout-main span.postedited {
+  color: var(--text-dim);
+  font-style: italic;
+}
+
+/* ==========================================================================
+   12. PROFILE / PREFERENCES
+   ========================================================================== */
+#layout-main div.userdetails,
+#layout-main div.stats,
+#layout-main div.achievements,
+#layout-main div.favourites,
+#layout-main div.clubs,
+#layout-main div.discussions,
+#layout-main div.comments,
+#layout-main div.blog,
+#layout-main div.signature,
+#layout-main div.buddies,
+#layout-main div.favreviewers {
+  color: var(--text);
+}
+
+#layout-main div.userpage_all .g_section.info {
+  background: var(--surface);
+}
+
+#layout-main div.g_menu.left,
+#layout-main div.g_menu.right {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2);
+}
+
+#layout-main div.userpage_all div.g_menu ul,
+#layout-main div.userpage_all div.g_menu ul li,
+#layout-main div.userpage_all div.g_menu ul li.g_odd {
+  background: transparent;
+  color: var(--text);
+}
+
+#layout-main div.userpage_all div.g_menu ul li a {
+  color: var(--text);
+}
+
+#layout-main div.userpage_all div.g_menu ul li:hover {
+  background: var(--primary-soft);
+}
+
+/* Preferences */
+#preferences .g_columns,
+#preferences .settings,
+#preferences .g_bubblewrap {
+  color: var(--text);
+}
+
+#preferences .settings .g_bubble {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+#preferences .options {
+  margin: 0;
+  padding: 0;
+}
+
+#preferences .options li {
+  border-bottom: 1px solid var(--border);
+  padding: var(--space-1) 0;
+}
+
+#preferences .options li:last-child {
+  border-bottom: 0;
+}
+
+#preferences .options label {
+  color: var(--text);
+}
+
+#preferences .options .select,
+#preferences .options .textinput {
+  margin: var(--space-1) 0;
+}
+
+#preferences div.user_css textarea,
+#preferences textarea {
+  font-family: var(--mono);
+  font-size: 0.95em;
+  line-height: 1.4;
+}
+
+#preferences #style_url,
+#preferences #css_selector {
+  color: var(--text);
+}
+
+#preferences .tabbed_pane div.body {
+  background: transparent;
+}
+
+/* ==========================================================================
+   13. FOCUS / STATES / ACCESSIBILITY
+   ========================================================================== */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+#layout-main .selected,
+#layout-main .active {
+  color: var(--primary);
+}
+
+#layout-main .hidden {
+  /* Keep AniDB's own hidden mechanics untouched. */
+}
+
+#layout-main .g_image.missing {
+  background: var(--surface-3);
+  color: var(--text-dim);
+}
+
+#layout-main .v_high { color: var(--success); }
+#layout-main .v_med { color: var(--warning); }
+#layout-main .v_low { color: var(--error); }
+
+#layout-main .name-colored,
+#layout-main a.username-colored {
+  color: var(--primary);
+}
+
+#layout-main .i_icon {
+  color: var(--primary);
+}
+
+#layout-main .i_icon:hover {
+  color: var(--primary-hover);
+}
+
+#layout-main a.filter {
+  color: var(--text-dim);
+}
+
+#layout-main a.filter:hover {
+  color: var(--primary-hover);
+}
+
+#layout-main .notification,
+#layout-main .wishlist {
+  color: var(--warning);
+}
+
+#layout-main .g_progressbar {
+  background: var(--surface-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+#layout-main .g_progressbar > div {
+  background: var(--primary);
+}
+
+/* ==========================================================================
+   14. SCROLLBARS (Chromium / Firefox)
+   ========================================================================== */
+* {
+  scrollbar-color: #3B3B3B var(--bg);
+  scrollbar-width: thin;
+}
+
+::-webkit-scrollbar {
+  height: 10px;
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3B3B3B;
+  border: 2px solid var(--bg);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4A4A4A;
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--bg);
+}
+
+/* ==========================================================================
+   15. FOOTER
+   ========================================================================== */
+#layout-footer {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  color: var(--text-dim);
+  margin-top: var(--space-5);
+  padding: var(--space-3) var(--space-4);
+}
+
+#layout-footer p {
+  margin: var(--space-1) 0;
+}
+
+#layout-footer a {
+  color: var(--text-dim);
+}
+
+#layout-footer a:hover {
+  color: var(--primary-hover);
+}
+
+/* ==========================================================================
+   16. MEDIA QUERIES
+   ========================================================================== */
+@media (max-width: 950px) {
+  #anidb #layout-menu {
+    background: transparent !important;
+    border-bottom: 1px solid var(--border);
+  }
+
+  #anidb #layout-menu li.sub-menu > span.tab {
+    border-radius: 0;
+    margin-bottom: 0;
+  }
+
+  #anidb:not(.nodropdownmenu) #layout-menu li.sub-menu:hover {
+    background-color: var(--surface-2) !important;
+  }
+
+  #anidb:not(.nodropdownmenu) #layout-menu li.sub-menu:hover span.tab {
+    background-color: var(--surface-2) !important;
+    color: var(--primary-hover) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================================================
+   OPTIONAL BLOCKS
+   Decomment only the blocks you want. They are intentionally kept outside
+   the main theme so the default installation stays predictable.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   OPTIONAL 1 - LIGHT THEME
+   Decomment this block for a light Material theme (also follows OS setting).
+   --------------------------------------------------------------------------
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #FAFAFA;
+    --surface: #FFFFFF;
+    --surface-2: #F4F5F7;
+    --surface-3: #ECEFF1;
+    --text: #1C1C1C;
+    --text-dim: #5F6368;
+    --border: #DADCE0;
+    --primary: #1565C0;
+    --primary-hover: #0D47A1;
+    --success: #2E7D32;
+    --warning: #EF6C00;
+    --error: #C62828;
+    --on-primary: #FFFFFF;
+    --input-bg: #FFFFFF;
+    --link-visited: #6A4C93;
+    --primary-soft: rgba(21, 101, 192, 0.08);
+    --primary-softer: rgba(21, 101, 192, 0.05);
+    --success-soft: rgba(46, 125, 50, 0.08);
+    --warning-soft: rgba(239, 108, 0, 0.08);
+    --error-soft: rgba(198, 40, 40, 0.08);
+    --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(0, 0, 0, 0.08);
+    --shadow-2: 0 2px 6px rgba(0, 0, 0, 0.18);
+    color-scheme: light;
+  }
+
+  html, body { background: var(--bg) !important; }
+
+  #layout-main tr.g_odd,
+  #layout-main li.g_odd,
+  #layout-main div.g_odd,
+  #layout-main .g_bubble.stripe:nth-child(even),
+  #layout-main tr.g_odd > td,
+  #layout-main ul.g_list li.g_odd {
+    background-color: #F7F8F9;
+  }
+
+  #layout-main tr.g_odd:hover > td,
+  #layout-main tr:hover > td,
+  #layout-main ul.g_list li:hover,
+  #layout-main ul.g_list li.selected {
+    background-color: #E8F0FE;
+  }
+
+  #layout-main div.forum ul.topics li.g_odd.row {
+    background: #F7F8F9;
+  }
+
+  #layout-main div.forum ul.topics li.row:hover {
+    background: #E8F0FE;
+  }
+
+  #layout-main table.animelist tr.complete > td { background-color: #EEF6EF; }
+  #layout-main table.animelist tr.all_watched > td { background-color: #E8F3EA; }
+  #layout-main table.animelist tr.dropped > td { background-color: #FBEDED; }
+  #layout-main table.animelist tr.stalled > td { background-color: #FAF3E6; }
+
+  #layout-main table.animelist tr.complete:hover > td { background-color: #E2F0E4; }
+  #layout-main table.animelist tr.all_watched:hover > td { background-color: #DCEDE0; }
+  #layout-main table.animelist tr.dropped:hover > td { background-color: #F7DEDE; }
+  #layout-main table.animelist tr.stalled:hover > td { background-color: #F6E8D3; }
+
+  #layout-main tr.mylist > td,
+  #layout-main tr.good > td,
+  #layout-main table.animelist tr.mylist > td,
+  #layout-main table.eplist tr.good > td,
+  #layout-main table.filelist tr.good > td {
+    background-color: #EDF6EE;
+  }
+
+  #layout-main div.g_bubble.quotebody {
+    background: #EEF3F9 !important;
+    border-color: #C9D6E6 !important;
+    border-left-color: var(--primary) !important;
+    color: var(--text) !important;
+  }
+
+  #layout-main div.g_bubble.quotebody div.g_bubble.quotebody {
+    background: #E6EDF6 !important;
+  }
+
+  #layout-main div.g_bubble.code {
+    background: #F5F7F9;
+    color: #263238;
+  }
+
+  #layout-main div.g_bubble.code code {
+    color: #263238;
+  }
+
+  html {
+    scrollbar-color: #B0B4B8 var(--bg);
+  }
+
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: var(--bg);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #B0B4B8;
+    border-color: var(--bg);
+  }
+
+  #layout-main .highcharts-axis-labels text,
+  #layout-main .highcharts-data-labels text { fill: var(--text-dim) !important; }
+}
+---------------------------------------------------------------------------- */
+
+/* --------------------------------------------------------------------------
+   OPTIONAL 2 - HIDE NON-ESSENTIAL BANNERS / PROMOTIONS
+   Selectors are conservative. Remove any line that hides something useful.
+   --------------------------------------------------------------------------
+.g_banner,
+.g_section.donate,
+#layout-menu li.donate,
+#layout-footer .i_resource_patreon {
+  display: none !important;
+}
+---------------------------------------------------------------------------- */
+
+/* --------------------------------------------------------------------------
+   OPTIONAL 3 - EXTRA DENSITY
+   Tighter rows and controls. May reduce touch usability.
+   --------------------------------------------------------------------------
+:root {
+  --row-pad-y: 1px;
+  --row-pad-x: 5px;
+  --space-2: 2px;
+  --space-3: 4px;
+}
+
+#layout-main td,
+#layout-main th { padding: var(--row-pad-y) var(--row-pad-x); }
+
+#layout-main table.animelist td { padding: 1px 4px; }
+#layout-main input.text,
+#layout-main select,
+#layout-main textarea { min-height: 22px; }
+---------------------------------------------------------------------------- */
+
+/* --------------------------------------------------------------------------
+   OPTIONAL 4 - STRONGER "WATCHED" HIGHLIGHT IN MYLIST
+   Applies to completed / fully watched anime rows.
+   --------------------------------------------------------------------------
+#layout-main table.animelist tr.complete > td,
+#layout-main table.animelist tr.all_watched > td {
+  background-color: rgba(129, 199, 132, 0.16) !important;
+}
+
+#layout-main table.animelist tr.complete td.title a,
+#layout-main table.animelist tr.all_watched td.title a {
+  color: var(--success) !important;
+  font-weight: 600;
+}
+---------------------------------------------------------------------------- */
