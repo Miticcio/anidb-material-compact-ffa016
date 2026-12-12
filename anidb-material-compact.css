@@ -2773,7 +2773,7 @@ textarea,
 #layout-main div.timeline_all div.timeline div.g_timeline {
   overflow-x: scroll !important;
   overflow-y: auto !important;
-  scrollbar-color: var(--primary) var(--bg);
+  scrollbar-color: #3B3B3B var(--bg);
   scrollbar-width: auto;
   padding-bottom: 1px;
 }
@@ -3063,6 +3063,208 @@ textarea,
     position: static;
     transform: none;
     vertical-align: middle;
+  }
+}
+
+/* ==========================================================================
+   20. FEEDBACK ROUND: TIMELINE OVERLAP, NAUTILUS NAV, SHOW-MORE PLACEMENT
+   ========================================================================== */
+
+/* Keep short timeline bars short. The previous 80px minimum made one-episode
+   entries overflow their month column and collide with neighbours. */
+#layout-main div.timeline_all div.timeline div.g_timeline ul.row li a.timeline_entry {
+  font-size: 1.08em !important;
+  height: 28px !important;
+  line-height: 28px !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  padding: 0 4px !important;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Nautilus / GNOME-style segmented tabs: chunky rounded buttons, no chips,
+   no underline, no icon tile. */
+#layout-tabs ul.main-tabs {
+  gap: 2px;
+  padding: 2px 0 6px;
+}
+
+#layout-tabs ul.main-tabs > li {
+  background: #262626 !important;
+  border: 1px solid #3A3A3A !important;
+  border-radius: 8px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+}
+
+#layout-tabs ul.main-tabs > li > a {
+  font-size: 0.9em;
+  font-weight: 600;
+  gap: 6px;
+  padding: 5px 11px;
+}
+
+#layout-tabs ul.main-tabs > li > a::before {
+  background: transparent !important;
+  color: var(--text-dim);
+  flex-basis: 16px;
+  height: 16px;
+  width: 16px;
+}
+
+#layout-tabs ul.main-tabs > li:hover {
+  background: #2E2E2E !important;
+  border-color: #4A4A4A !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+  transform: none;
+}
+
+#layout-tabs ul.main-tabs > li.selected {
+  background: #343434 !important;
+  border-color: #4B4B4B !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07) !important;
+}
+
+#layout-tabs ul.main-tabs > li.selected > a {
+  color: #FFFFFF !important;
+  font-weight: 600;
+}
+
+#layout-tabs ul.main-tabs > li.selected > a::before {
+  background: transparent !important;
+  color: var(--primary) !important;
+}
+
+/* Home "show more" actions. They are often outside the h2 in a separate
+   action row; pull them onto the card header and clear that empty row. */
+#layout-main .main_all .g_section {
+  position: relative;
+}
+
+:is(
+  #layout-main .main_all .g_section > a,
+  #layout-main .main_all .g_section > button,
+  #layout-main .main_all .g_section h2 > a,
+  #layout-main .main_all .g_section h2 > button,
+  #layout-main .main_all .g_section div:has(> a:only-child) > a,
+  #layout-main .main_all .g_section div:has(> button:only-child) > button,
+  #layout-main .main_all .g_section ul:has(> li:only-child > a) > li > a
+) {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 4px;
+  box-shadow: none !important;
+  color: var(--primary) !important;
+  cursor: pointer;
+  display: inline-block !important;
+  font-size: 0 !important;
+  height: auto !important;
+  line-height: 1.4 !important;
+  margin: 0 !important;
+  min-height: 0 !important;
+  padding: 3px 6px !important;
+  position: absolute !important;
+  right: 8px !important;
+  text-decoration: none !important;
+  top: 6px !important;
+  transform: none !important;
+  white-space: nowrap;
+  width: auto !important;
+  z-index: 5;
+}
+
+:is(
+  #layout-main .main_all .g_section > a,
+  #layout-main .main_all .g_section > button,
+  #layout-main .main_all .g_section h2 > a,
+  #layout-main .main_all .g_section h2 > button,
+  #layout-main .main_all .g_section div:has(> a:only-child) > a,
+  #layout-main .main_all .g_section div:has(> button:only-child) > button,
+  #layout-main .main_all .g_section ul:has(> li:only-child > a) > li > a
+)::before {
+  content: none !important;
+}
+
+:is(
+  #layout-main .main_all .g_section > a,
+  #layout-main .main_all .g_section > button,
+  #layout-main .main_all .g_section h2 > a,
+  #layout-main .main_all .g_section h2 > button,
+  #layout-main .main_all .g_section div:has(> a:only-child) > a,
+  #layout-main .main_all .g_section div:has(> button:only-child) > button,
+  #layout-main .main_all .g_section ul:has(> li:only-child > a) > li > a
+) > * {
+  font-size: 0 !important;
+}
+
+:is(
+  #layout-main .main_all .g_section > a,
+  #layout-main .main_all .g_section > button,
+  #layout-main .main_all .g_section h2 > a,
+  #layout-main .main_all .g_section h2 > button,
+  #layout-main .main_all .g_section div:has(> a:only-child) > a,
+  #layout-main .main_all .g_section div:has(> button:only-child) > button,
+  #layout-main .main_all .g_section ul:has(> li:only-child > a) > li > a
+) > :is(i, svg, img, .i_icon) {
+  display: none !important;
+}
+
+:is(
+  #layout-main .main_all .g_section > a,
+  #layout-main .main_all .g_section > button,
+  #layout-main .main_all .g_section h2 > a,
+  #layout-main .main_all .g_section h2 > button,
+  #layout-main .main_all .g_section div:has(> a:only-child) > a,
+  #layout-main .main_all .g_section div:has(> button:only-child) > button,
+  #layout-main .main_all .g_section ul:has(> li:only-child > a) > li > a
+)::after {
+  content: "View all  →";
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+:is(
+  #layout-main .main_all .g_section > a,
+  #layout-main .main_all .g_section > button,
+  #layout-main .main_all .g_section h2 > a,
+  #layout-main .main_all .g_section h2 > button,
+  #layout-main .main_all .g_section div:has(> a:only-child) > a,
+  #layout-main .main_all .g_section div:has(> button:only-child) > button,
+  #layout-main .main_all .g_section ul:has(> li:only-child > a) > li > a
+):hover {
+  background: var(--primary-soft) !important;
+  color: var(--primary-hover) !important;
+}
+
+/* Collapse the now-empty action strip that used to sit under the header. */
+:is(
+  #layout-main .main_all .g_section > div:has(> a:only-child),
+  #layout-main .main_all .g_section > div:has(> button:only-child),
+  #layout-main .main_all .g_section div:has(> a:only-child),
+  #layout-main .main_all .g_section div:has(> button:only-child),
+  #layout-main .main_all .g_section > ul:has(> li:only-child > a)
+) {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  height: 0 !important;
+  margin: 0 !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+  padding: 0 !important;
+  position: static !important;
+}
+
+@media (max-width: 950px) {
+  #layout-tabs ul.main-tabs > li > a {
+    font-size: 0.84em;
+    padding: 4px 9px;
+  }
+
+  #layout-main .main_all .g_section h2 {
+    padding-right: 100px !important;
   }
 }
 
