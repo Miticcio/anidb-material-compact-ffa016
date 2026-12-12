@@ -107,7 +107,7 @@
 <main class="wrap">
   <p class="eyebrow">User CSS · AniDB</p>
   <h1>AniDB Material Compact</h1>
-  <p class="lead">A compact dark Material Design skin for anidb.net. Single CSS file, no external fonts, images or JavaScript required.</p>
+  <p class="lead">A compact dark Material Design skin for anidb.net. Single CSS file, no external fonts, images or JavaScript. It loads AniDB's official dark theme as its structural base, then applies the Material layer.</p>
 
   <div class="actions">
     <a class="btn primary" href="anidb-material-compact.css" download>Download CSS</a>
@@ -121,9 +121,9 @@
       <ol class="steps">
         <li>Open AniDB and go to your <strong>Profile → Settings → User CSS</strong>.</li>
         <li>Paste the full contents of <code>anidb-material-compact.css</code>.</li>
-        <li>Save. The theme is appended after the default <code>anidbstyle3</code> stylesheet.</li>
+        <li>Save and reload. The file begins with an <code>@import</code> of AniDB's official <code>anidbstyle3-dark</code> theme, so the complete layout is present even when AniDB does not load a base stylesheet.</li>
       </ol>
-      <p class="note">No HTML, JS or site files need to be changed. Optional light-theme, banner-hiding, extra-density and watched-highlight blocks are at the end of the file and are commented out.</p>
+      <p class="note">If your AniDB already loads a base theme, the <code>@import</code> is ignored and the Material layer applies on top. If you still see light surfaces when using the appended User CSS field, select the official <code>anidbstyle3-dark</code> style first. No HTML, JS or site files need to be changed. Optional light-theme, banner-hiding, extra-density and watched-highlight blocks are at the end of the file and are commented out.</p>
     </div>
   </section>
 
@@ -168,7 +168,7 @@
     <h2>What is covered</h2>
     <div class="body">
       <p style="margin-top:0">Home and search, anime pages, MyList, forum, profiles, preferences, forms, tables, menus, relation graphs, status messages and scrollbars.</p>
-      <p class="note" style="margin-bottom:0"><span class="dot"></span>Tested at 1400 px, 900 px and 390 px against the current official <code>anidbstyle3</code> stylesheet.</p>
+      <p class="note" style="margin-bottom:0"><span class="dot"></span>Tested against both official base stylesheets (<code>anidbstyle3</code> and <code>anidbstyle3-dark</code>) at 1400 px, 900 px and 390 px.</p>
     </div>
   </section>
 
