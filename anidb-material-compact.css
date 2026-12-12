@@ -115,14 +115,15 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 #layout-main > h1 {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-1);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  box-shadow: none;
   color: var(--text);
-  font-size: 1.55em;
-  margin-bottom: var(--space-2);
-  padding: var(--space-2) var(--space-4);
+  font-size: 1.45em;
+  margin-bottom: var(--space-3);
+  padding: 0 0 var(--space-2);
 }
 
 #layout-main > h1 a {
@@ -403,11 +404,25 @@ div.g_content {
   color: var(--text);
 }
 
+/* The default layout uses div.search as a full-width transparent wrapper:
+   the visible search controls live in form > div on the right. */
 #layout-search .search {
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+#layout-search .search form > div {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 0;
+  box-shadow: var(--shadow-1);
+  padding: var(--space-1);
+}
+
+#layout-search .search form > div:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(130, 177, 255, 0.20);
 }
 
 #layout-search .search input.text {
@@ -654,6 +669,9 @@ a:hover {
 #layout-main td.title,
 #layout-main td.name,
 #layout-main td.source,
+#layout-main th.title,
+#layout-main th.name,
+#layout-main th.source,
 #layout-main .g_definitionlist tr th {
   text-align: left;
 }
@@ -1698,6 +1716,64 @@ textarea:focus-visible,
 /* ==========================================================================
    16. MEDIA QUERIES
    ========================================================================== */
+/* Desktop: one quiet navigation card instead of a stack of boxed groups. */
+@media (min-width: 951px) {
+  #layout-menu {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-1);
+    box-sizing: border-box;
+    padding: var(--space-1);
+  }
+
+  #layout-menu li.sub-menu > span.tab {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    color: var(--text-dim) !important;
+    font-size: 0.85em;
+    letter-spacing: 0.05em;
+    margin: 0;
+    padding: 5px 7px 2px;
+    text-transform: uppercase;
+  }
+
+  #layout-menu li.sub-menu > span.tab:hover {
+    background: transparent;
+    border-color: transparent;
+    color: var(--text) !important;
+  }
+
+  #layout-menu li.sub-menu > span.tab::before {
+    color: var(--text-dim);
+  }
+
+  #layout-menu li.sub-menu ul {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    margin: 0;
+    padding: 0 0 var(--space-1);
+  }
+
+  #layout-menu li.sub-menu ul li a,
+  #layout-menu li.sub-menu ul li a:link,
+  #layout-menu li.sub-menu ul li a:visited {
+    border-radius: var(--radius-sm);
+    display: block;
+    line-height: 1.45;
+    min-height: 20px;
+    padding: 2px 7px;
+  }
+
+  #layout-menu li.sub-menu ul li a:hover,
+  #layout-menu li.sub-menu ul li a:focus {
+    background: var(--primary-soft);
+  }
+}
+
 @media (max-width: 950px) {
   #anidb #layout-menu {
     background: transparent !important;
