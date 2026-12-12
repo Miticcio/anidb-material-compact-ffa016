@@ -3160,6 +3160,87 @@ textarea,
 }
 
 /* ==========================================================================
+   21. SECTION ACTION ALIGNMENT (SHOW MORE IN HEADER)
+   ========================================================================== */
+
+/* Pull a text-only "show more" strip up into the section header, next to
+   the title. Media/posters are explicitly excluded, so card wrappers are
+   never collapsed. */
+#layout-main .g_section {
+  position: relative;
+}
+
+#layout-main .g_section > h2 {
+  padding-right: 110px;
+}
+
+#layout-main .g_section > div.top:not(:has(img, svg, picture, video)):has(> a:only-child),
+#layout-main .g_section .g_bubble:not(.box):not(.stripe) > div.top:not(:has(img, svg, picture, video)):has(> a:only-child) {
+  background: transparent !important;
+  border: 0 !important;
+  height: 0 !important;
+  margin: 0 !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+  padding: 0 !important;
+  position: static !important;
+}
+
+#layout-main .g_section > div.top:not(:has(img, svg, picture, video)):has(> a:only-child) > a:only-child,
+#layout-main .g_section .g_bubble:not(.box):not(.stripe) > div.top:not(:has(img, svg, picture, video)):has(> a:only-child) > a:only-child {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 4px;
+  box-shadow: none !important;
+  color: var(--primary) !important;
+  font-size: 0 !important;
+  line-height: 1;
+  padding: 3px 6px !important;
+  position: absolute !important;
+  right: 8px !important;
+  text-decoration: none !important;
+  top: 6px !important;
+  white-space: nowrap;
+  z-index: 5;
+}
+
+#layout-main .g_section > div.top:not(:has(img, svg, picture, video)):has(> a:only-child) > a:only-child > *,
+#layout-main .g_section .g_bubble:not(.box):not(.stripe) > div.top:not(:has(img, svg, picture, video)):has(> a:only-child) > a:only-child > * {
+  font-size: 0 !important;
+}
+
+#layout-main .g_section > div.top:not(:has(img, svg, picture, video)):has(> a:only-child) > a:only-child::before,
+#layout-main .g_section .g_bubble:not(.box):not(.stripe) > div.top:not(:has(img, svg, picture, video)):has(> a:only-child) > a:only-child::before {
+  content: none !important;
+}
+
+#layout-main .g_section > div.top:not(:has(img, svg, picture, video)):has(> a:only-child) > a:only-child > :is(i, svg, img, .i_icon),
+#layout-main .g_section .g_bubble:not(.box):not(.stripe) > div.top:not(:has(img, svg, picture, video)):has(> a:only-child) > a:only-child > :is(i, svg, img, .i_icon) {
+  display: none !important;
+}
+
+#layout-main .g_section > div.top:not(:has(img, svg, picture, video)):has(> a:only-child) > a:only-child::after,
+#layout-main .g_section .g_bubble:not(.box):not(.stripe) > div.top:not(:has(img, svg, picture, video)):has(> a:only-child) > a:only-child::after {
+  content: "View all  →";
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+#layout-main .g_section > div.top:not(:has(img, svg, picture, video)):has(> a:only-child) > a:only-child:hover,
+#layout-main .g_section .g_bubble:not(.box):not(.stripe) > div.top:not(:has(img, svg, picture, video)):has(> a:only-child) > a:only-child:hover {
+  background: var(--primary-soft) !important;
+  color: var(--primary-hover) !important;
+}
+
+@media (max-width: 950px) {
+  #layout-main .g_section > h2 {
+    padding-right: 100px;
+  }
+}
+
+/* ==========================================================================
    OPTIONAL BLOCKS
    Decomment only the blocks you want. They are intentionally kept outside
    the main theme so the default installation stays predictable.
