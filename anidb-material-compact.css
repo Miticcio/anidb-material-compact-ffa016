@@ -349,8 +349,13 @@ div.g_content {
   background: var(--primary);
 }
 
+#layout-tabs ul.main-tabs > li.selected > a,
+#layout-tabs ul.main-tabs > li.selected > a *,
+#layout-tabs ul.main-tabs > li.selected > a::before {
+  color: var(--on-primary) !important;
+}
+
 #layout-tabs ul.main-tabs > li.selected > a {
-  color: var(--on-primary);
   font-weight: 600;
 }
 
@@ -893,7 +898,6 @@ a.button {
 }
 
 input[type="submit"],
-.g_button a,
 .search .submit,
 button.search,
 #layout-search .search input[type="submit"],
@@ -906,7 +910,6 @@ button.search,
 }
 
 input[type="submit"]:hover,
-.g_button a:hover,
 .search .submit:hover,
 button.search:hover,
 #layout-search .search input[type="submit"]:hover,
@@ -920,19 +923,50 @@ button.search:hover,
 input[type="button"]:hover,
 input.button:hover,
 button:hover,
-a.button:hover {
+a.button:hover,
+.g_button a:hover {
   background: var(--surface-3);
   border-color: #444444;
   color: var(--primary-hover);
 }
 
+/* Standalone action links used at the bottom of anime/forum pages */
+#layout-main .g_actionlist > a,
+#layout-main .g_actionlist li > a,
+#layout-main .postbody .actions a {
+  align-items: center;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  display: inline-flex;
+  gap: var(--space-1);
+  min-height: 24px;
+  padding: 2px 8px;
+  text-decoration: none;
+}
+
+#layout-main .g_actionlist > a:hover,
+#layout-main .g_actionlist li > a:hover,
+#layout-main .postbody .actions a:hover {
+  background: var(--primary-soft);
+  border-color: rgba(130, 177, 255, 0.40);
+  color: var(--primary-hover);
+  text-decoration: none;
+}
+
 #layout-main .edit_actions,
 #layout-main .topic_actions {
   align-items: center;
+  box-sizing: border-box;
   display: flex;
+  float: none !important;
   flex-wrap: wrap;
   gap: 4px;
   justify-content: flex-end;
+  margin: 0 0 var(--space-2) !important;
+  padding: 0 var(--space-4) var(--space-2);
+  width: 100%;
 }
 
 #layout-main .edit_actions > span,
@@ -945,7 +979,30 @@ a.button:hover {
 
 #layout-main .edit_actions > span > *,
 #layout-main .topic_actions > span > * {
+  background: var(--surface-2) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius-sm) !important;
+  color: var(--text) !important;
   margin: 0 !important;
+  padding: 2px 8px !important;
+}
+
+#layout-main .edit_actions > span > *:hover,
+#layout-main .topic_actions > span > *:hover {
+  background: var(--primary-soft) !important;
+  border-color: rgba(130, 177, 255, 0.40) !important;
+  color: var(--primary-hover) !important;
+  text-decoration: none !important;
+}
+
+#layout-main .edit_actions > span > *::before,
+#layout-main .topic_actions > span > *::before {
+  color: var(--primary);
+}
+
+#layout-main .edit_actions > span > *:hover::before,
+#layout-main .topic_actions > span > *:hover::before {
+  color: var(--primary-hover);
 }
 
 #layout-main .format-buttons .f_button {
